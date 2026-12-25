@@ -1,12 +1,12 @@
 # Quick start
-WP Nana 1.3.0 adds an image studio to the WordPress Media Library. Start by cropping a product photo to a square and saving a copy. This needs no Google account or API key.
+Nana Image Studio 1.3.1 adds an image studio to the WordPress Media Library. Start by cropping a product photo to a square and saving a copy. This needs no Google account or API key.
 
 ## Install the plugin
 
 1. Check for **WordPress 6.5 or later** and **PHP 8.0 or later**. Back up your site first.
-2. [Download WP-Nana-1.3.0.zip](https://github.com/hidemyas/wp-nana/releases/download/v1.3.0/WP-Nana-1.3.0.zip). Choose the attached release package instead of the automatically generated source archive.
+2. [Download Nana-Image-Studio-1.3.1.zip](https://github.com/hidemyas/nana-image-studio/releases/download/v1.3.1/Nana-Image-Studio-1.3.1.zip). Choose the attached release package instead of the automatically generated source archive.
 3. Go to **Plugins → Add New Plugin → Upload Plugin**. Select the unopened ZIP, click **Install Now**, then **Activate**.
-4. Look for **Settings → WP Nana**. If you only need cropping, leave the Gemini connection blank.
+4. Look for **Settings → Nana Image Studio**. If you only need cropping, leave the Gemini connection blank.
 
 ## Edit your first photo
 
@@ -21,7 +21,9 @@ WP Nana 1.3.0 adds an image studio to the WordPress Media Library. Start by crop
 
 ## Upgrade from the older package
 
-If your old plugin folder is wp-ai-img, deactivate it without deleting it. Activate the new ZIP and open settings as an administrator. Re-enter the key, check your model and prompts, and review role permissions. Remove the old package only after verifying migration.
+If you use WP Nana 1.3.0 (wp-nana) or wp-ai-img, back up your site first. Deactivate the old plugin without deleting it. The folder name has changed to **nana-image-studio**, so install and activate the ZIP as a separate plugin.
+
+On each site, open **Settings → Nana Image Studio** as an administrator. Settings, the encrypted key and usage counters from 1.3.0 migrate to separate records. Review your model, prompts, permissions and limits. Use **Test connection** to verify access. Only then remove the old package.
 
 ---
 

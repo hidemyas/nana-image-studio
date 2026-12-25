@@ -1,7 +1,7 @@
 # Sorun giderme
 ## AI ile Düzenle görünmüyor
 
-Ortam kütüphanesinde liste yerine ızgarayı seçin. Sunucuda bulunan bir JPEG, PNG veya WebP açın. Kullanıcının yükleme ve düzenleme yetkilerini kontrol edin. Eski wp-ai-img etkinse devre dışı bırakın.
+Ortam kütüphanesinde liste yerine ızgarayı seçin. Sunucuda bulunan bir JPEG, PNG veya WebP açın. Kullanıcının yükleme ve düzenleme yetkilerini kontrol edin. Eski wp-nana veya wp-ai-img etkinse devre dışı bırakın.
 
 ## Üst veriler temizlenemedi
 
@@ -21,7 +21,7 @@ Kütüphaneyi yenileyin, güncel dosyayı açıp düzenlemeyi yeniden uygulayın
 
 ## Destek isteyin
 
-[GitHub’da sorun bildirin](https://github.com/hidemyas/wp-nana/issues/new) veya [WhatsApp üzerinden yazın](https://wa.me/905102207550?text=Merhaba%20Yusuf%2C%20WP%20Nana%20hakk%C4%B1nda%20destek%20almak%20istiyorum.). WordPress, PHP ve WP Nana sürümlerini, görsel biçimi ve boyutunu, izlediğiniz adımları ve hatayı paylaşın. API anahtarı, özel görsel veya oturum bilgisi göndermeyin.
+[GitHub’da sorun bildirin](https://github.com/hidemyas/nana-image-studio/issues/new) veya [WhatsApp üzerinden yazın](https://wa.me/905102207550?text=Merhaba%20Yusuf%2C%20Nana%20Image%20Studio%20hakk%C4%B1nda%20destek%20almak%20istiyorum.). WordPress, PHP ve Nana Image Studio sürümlerini, görsel biçimi ve boyutunu, izlediğiniz adımları ve hatayı paylaşın. API anahtarı, özel görsel veya oturum bilgisi göndermeyin.
 
 ---
 

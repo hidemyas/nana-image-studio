@@ -8,29 +8,29 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-25T17:22:17+03:00\n"
-"Project-Id-Version: WP Nana 1.3.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-nana\n"
-"X-Domain: wp-nana\n"
+"POT-Creation-Date: 2026-12-25T23:40:33+03:00\n"
+"Project-Id-Version: Nana Image Studio 1.3.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/nana-image-studio\n"
+"X-Domain: nana-image-studio\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: wp-nana.php:3
-msgid "WP Nana"
+#: nana-image-studio.php:3
+msgid "Nana Image Studio"
 msgstr ""
 
 #. Description of the plugin
-#: wp-nana.php:4
+#: nana-image-studio.php:4
 msgid "Crop photos locally or use Google Gemini to edit product images, remove distractions and upscale photos in the Media Library."
 msgstr ""
 
 #. Author of the plugin
-#: wp-nana.php:8
+#: nana-image-studio.php:8
 msgid "Yusuf Karagöz"
 msgstr ""
 
 #. Author URI of the plugin
-#: wp-nana.php:9
+#: nana-image-studio.php:9
 msgid "https://yusufkaragoz.tr/"
 msgstr ""
 
@@ -38,31 +38,31 @@ msgstr ""
 msgid "Cannot save the key securely. Enable Sodium or set WP_AI_IMG_API_KEY in wp-config.php."
 msgstr ""
 
-#: access.php:114
+#: access.php:121
 msgid "Usage counter busy. Try again."
 msgstr ""
 
-#: access.php:129
+#: access.php:136
 msgid "Site request limit reached or usage could not be recorded."
 msgstr ""
 
-#: access.php:145
+#: access.php:152
 msgid "Metadata removal requires GD and an image up to 20 MP."
 msgstr ""
 
-#: access.php:149
+#: access.php:156
 msgid "Could not remove metadata. Nothing was sent."
 msgstr ""
 
-#: access.php:161
+#: access.php:168
 msgid "Metadata removal failed or the cleaned image exceeds 9 MB. Nothing was sent."
 msgstr ""
 
-#: access.php:170
-msgid "When an authorized user requests AI editing, WP Nana sends the image, instructions and output preferences to Google Gemini. File metadata may be included if stripping is disabled. Cropping is local. The site stores saved images and aggregate request counts. Unsaved previews remain in the browser until closed."
+#: access.php:177
+msgid "When an authorized user requests AI editing, Nana Image Studio sends the image, instructions and output preferences to Google Gemini. File metadata may be included if stripping is disabled. Cropping is local. The site stores saved images and aggregate request counts. Unsaved previews remain in the browser until closed."
 msgstr ""
 
-#: access.php:170
+#: access.php:177
 #: settings.php:114
 msgid "Google Privacy Policy"
 msgstr ""
@@ -155,6 +155,58 @@ msgstr ""
 
 #: media.php:244
 msgid "Image processing failed."
+msgstr ""
+
+#: nana-image-studio.php:27
+msgid "Deactivate the old WP Nana to complete the upgrade. Do not delete it before migration."
+msgstr ""
+
+#: nana-image-studio.php:107
+msgid "Studio"
+msgstr ""
+
+#: nana-image-studio.php:107
+msgid "Preserve product colors, labels and geometry. Use a light gray backdrop, soft studio lighting and a natural contact shadow."
+msgstr ""
+
+#: nana-image-studio.php:108
+msgid "Modern gallery"
+msgstr ""
+
+#: nana-image-studio.php:108
+msgid "Center the artwork at eye level on a beige gallery wall. Preserve the design and proportions. Use natural side light."
+msgstr ""
+
+#: nana-image-studio.php:109
+msgid "At home"
+msgstr ""
+
+#: nana-image-studio.php:109
+msgid "Show the product in a warm minimalist living room with oak, cream tones and window light. Keep it in sharp focus."
+msgstr ""
+
+#: nana-image-studio.php:175
+msgid "Settings"
+msgstr ""
+
+#: nana-image-studio.php:259
+msgid "Access denied."
+msgstr ""
+
+#: nana-image-studio.php:264
+msgid "Invalid key or model."
+msgstr ""
+
+#: nana-image-studio.php:273
+msgid "Invalid prompt."
+msgstr ""
+
+#: nana-image-studio.php:278
+msgid "Select a default prompt."
+msgstr ""
+
+#: nana-image-studio.php:285
+msgid "Enter a name and text for every prompt."
 msgstr ""
 
 #: settings.php:28
@@ -299,58 +351,6 @@ msgstr ""
 
 #: settings.php:122
 msgid "This month"
-msgstr ""
-
-#: wp-nana.php:27
-msgid "Deactivate the old WP Nana (wp-ai-img) to complete the upgrade. Do not delete it before migration."
-msgstr ""
-
-#: wp-nana.php:107
-msgid "Studio"
-msgstr ""
-
-#: wp-nana.php:107
-msgid "Preserve product colors, labels and geometry. Use a light gray backdrop, soft studio lighting and a natural contact shadow."
-msgstr ""
-
-#: wp-nana.php:108
-msgid "Modern gallery"
-msgstr ""
-
-#: wp-nana.php:108
-msgid "Center the artwork at eye level on a beige gallery wall. Preserve the design and proportions. Use natural side light."
-msgstr ""
-
-#: wp-nana.php:109
-msgid "At home"
-msgstr ""
-
-#: wp-nana.php:109
-msgid "Show the product in a warm minimalist living room with oak, cream tones and window light. Keep it in sharp focus."
-msgstr ""
-
-#: wp-nana.php:175
-msgid "Settings"
-msgstr ""
-
-#: wp-nana.php:259
-msgid "Access denied."
-msgstr ""
-
-#: wp-nana.php:264
-msgid "Invalid key or model."
-msgstr ""
-
-#: wp-nana.php:273
-msgid "Invalid prompt."
-msgstr ""
-
-#: wp-nana.php:278
-msgid "Select a default prompt."
-msgstr ""
-
-#: wp-nana.php:285
-msgid "Enter a name and text for every prompt."
 msgstr ""
 
 #: studio.js:16

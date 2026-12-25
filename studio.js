@@ -11,24 +11,24 @@
 		h('label', {className:'wa-field'}, label, h(tag, props, children));
 	const status = (message, error=false) => message && h('div', {role:'status', className:error?'wa-error':'wa-ok'}, message);
 	const brand = title => h('div',{className:'wa-brand'},h('img',{src:c.logo,alt:'',width:44,height:44}),h('div',null,
-		h('strong',null,h('span',null,'WP'),' Nana'),h('small',null,title)));
+		h('strong',null,h('span',null,'Nana'),' Image Studio'),h('small',null,title)));
 	const options = entries => entries.map(([value,label]) => h('option',{key:value,value},label));
-	const closeText = __( 'Close', 'wp-nana' );
+	const closeText = __( 'Close', 'nana-image-studio' );
 	async function call(op, args={}) {
 		const body = new FormData();
-		Object.entries({action:'wp_nana',nonce:c.nonce,op,...args}).forEach(([k,v])=>body.append(k,v));
+		Object.entries({action:'nana_studio',nonce:c.nonce,op,...args}).forEach(([k,v])=>body.append(k,v));
 		const res = await fetch(ajaxurl,{method:'POST',body});
 		const data = await res.json().catch(()=>null);
-		if (!data?.success) throw Error(data?.data || __( 'Request failed. Check session and upload limits.', 'wp-nana' ));
+		if (!data?.success) throw Error(data?.data || __( 'Request failed. Check session and upload limits.', 'nana-image-studio' ));
 		return data.data;
 	}
 
 	const tools = [
-		['scene','art',__( 'Create scene', 'wp-nana' )],
-		['crop','image-crop',__( 'Crop', 'wp-nana' )],
-		['erase','editor-removeformatting',__( 'Remove object', 'wp-nana' )],
-		['bg','images-alt2',__( 'Remove background', 'wp-nana' )],
-		['up','fullscreen-alt',__( 'Upscale', 'wp-nana' )]
+		['scene','art',__( 'Create scene', 'nana-image-studio' )],
+		['crop','image-crop',__( 'Crop', 'nana-image-studio' )],
+		['erase','editor-removeformatting',__( 'Remove object', 'nana-image-studio' )],
+		['bg','images-alt2',__( 'Remove background', 'nana-image-studio' )],
+		['up','fullscreen-alt',__( 'Upscale', 'nana-image-studio' )]
 	];
 	function Studio({item,finish}) {
 		const {id,session,url,name} = item;
@@ -60,7 +60,7 @@
 			return ()=>{node.removeEventListener('keydown',stopKeys);node.close();};
 		},[]);
 		function exit() {
-			if (busy || (images.some(x=>!x.saved) && !confirm(__( 'Discard unsaved results?', 'wp-nana' )))) return;
+			if (busy || (images.some(x=>!x.saved) && !confirm(__( 'Discard unsaved results?', 'nana-image-studio' )))) return;
 			api('close').catch(()=>{});
 			finish();
 		}
@@ -72,9 +72,9 @@
 			setPrompt({
 				scene:c.prompts[preset][1],
 				crop:'',
-				erase:__( 'Remove the indicated object and reconstruct the texture and lighting.', 'wp-nana' ),
-				bg:c.model==='gemini-nano-banana-3'?__( 'Isolate the product on a transparent PNG.', 'wp-nana' ):__( 'Isolate the product on pure white.', 'wp-nana' ),
-				up:__( 'Enhance detail and sharpness. Preserve color, text and shape.', 'wp-nana' )
+				erase:__( 'Remove the indicated object and reconstruct the texture and lighting.', 'nana-image-studio' ),
+				bg:c.model==='gemini-nano-banana-3'?__( 'Isolate the product on a transparent PNG.', 'nana-image-studio' ):__( 'Isolate the product on pure white.', 'nana-image-studio' ),
+				up:__( 'Enhance detail and sharpness. Preserve color, text and shape.', 'nana-image-studio' )
 			}[value]);
 		}
 		async function generate() {
@@ -92,7 +92,7 @@
 			finally { setBusy(''); }
 		}
 		async function save(op) {
-			if (op==='replace' && !confirm(__( 'Replace media and close this session? Other unsaved results will be discarded.', 'wp-nana' ))) return;
+			if (op==='replace' && !confirm(__( 'Replace media and close this session? Other unsaved results will be discarded.', 'nana-image-studio' ))) return;
 			setBusy(op);
 			setMsg([]);
 			try {
@@ -105,7 +105,7 @@
 				}
 				if (op==='replace') return finish();
 				setImages(images.map((x,i)=>i===index?{...x,saved:true}:x));
-				setMsg([__( 'Copy saved to Media Library.', 'wp-nana' )]);
+				setMsg([__( 'Copy saved to Media Library.', 'nana-image-studio' )]);
 			} catch(e) { setMsg([e.message,true]); }
 			finally { setBusy(''); }
 		}
@@ -158,7 +158,7 @@
 				['nw','ne','sw','se'].map(k=>h('span',{key:k,'data-corner':k}))));
 		}
 		function choices(crop) {
-			const label=crop?__( 'Aspect ratio', 'wp-nana' ):__( 'Target output', 'wp-nana' );
+			const label=crop?__( 'Aspect ratio', 'nana-image-studio' ):__( 'Target output', 'nana-image-studio' );
 			const items=crop?['free','1:1','16:9','9:16','5:4','4:5','4:3','3:4','3:2','2:3']:['1K','2K','4K'];
 			return h('div',{role:'group','aria-label':label,className:'wa-choice'},
 				h('strong',null,label),h('div',{className:crop?'wa-ratios':'wa-sizes'},items.map(value=>{
@@ -168,7 +168,7 @@
 							if(crop){setRatio(value);setRect(null);setIndex(-1);setZoom(1);setMsg([]);}
 							else setTarget(value);
 						}},crop && h('span',{className:r?'':'wa-free',style:{width:20*Math.min(1,r||1),height:20/Math.max(1,r)}}),
-						value==='free'?__( 'Free', 'wp-nana' ):value);
+						value==='free'?__( 'Free', 'nana-image-studio' ):value);
 				})));
 		}
 		const drawing = tool==='erase' && !selected;
@@ -181,36 +181,36 @@
 			const [a,b]=start.current, [x,y]=point(e);
 			setRegion([Math.min(a,x),Math.min(b,y),Math.abs(a-x),Math.abs(b-y)]);
 		}
-		const title=__( 'Edit with AI', 'wp-nana' );
+		const title=__( 'Edit with AI', 'nana-image-studio' );
 		const props={ref:modal,className:'wa '+(edit?'wa-editor':'wa-invite'),'aria-label':title,onCancel:e=>{e.preventDefault();exit();}};
-		if (!edit) return h('dialog',props,brand(__( 'Image uploaded', 'wp-nana' )),h('img',{className:'wa-upload',src:url,alt:name}),h('strong',null,name),
-			h('p',null,__( 'Keep the upload as it is or edit it with Gemini.', 'wp-nana' )),
-			h('footer',null,button(__( 'Keep original', 'wp-nana' ),exit),button(title,()=>setEdit(true),'wa-primary',false,'star-filled')));
+		if (!edit) return h('dialog',props,brand(__( 'Image uploaded', 'nana-image-studio' )),h('img',{className:'wa-upload',src:url,alt:name}),h('strong',null,name),
+			h('p',null,__( 'Keep the upload as it is or edit it with Gemini.', 'nana-image-studio' )),
+			h('footer',null,button(__( 'Keep original', 'nana-image-studio' ),exit),button(title,()=>setEdit(true),'wa-primary',false,'star-filled')));
 		return h('dialog',props,
 			h('header',null,brand(title),h('div',{className:'wa-actions'},
 				button(closeText,exit,'wa-link',!!busy),
-				button(selected?.saved?__( 'Saved', 'wp-nana' ):__( 'Save as new image', 'wp-nana' ),()=>save('copy'),'wa-outline',!!busy||!selected||selected.saved,'plus-alt2'),
-				button(__( 'Replace upload', 'wp-nana' ),()=>save('replace'),'wa-primary',!!busy||!selected,'saved'))),
+				button(selected?.saved?__( 'Saved', 'nana-image-studio' ):__( 'Save as new image', 'nana-image-studio' ),()=>save('copy'),'wa-outline',!!busy||!selected||selected.saved,'plus-alt2'),
+				button(__( 'Replace upload', 'nana-image-studio' ),()=>save('replace'),'wa-primary',!!busy||!selected,'saved'))),
 			h('div',{className:'wa-work'},
-				h('fieldset',{disabled:!!busy},h('small',null,__( 'TOOLS', 'wp-nana' )),
+				h('fieldset',{disabled:!!busy},h('small',null,__( 'TOOLS', 'nana-image-studio' )),
 					h('div',{className:'wa-tools'},tools.map(([value,glyph,label])=>h('button',{key:value,className:tool===value?'wa-active':'',onClick:()=>changeTool(value),'aria-pressed':tool===value},icon(glyph),label))),
-					tool==='erase' && h('p',null,__( 'Drag on the original to mark a region or describe the object.', 'wp-nana' )),
+					tool==='erase' && h('p',null,__( 'Drag on the original to mark a region or describe the object.', 'nana-image-studio' )),
 					tool==='crop' ? h(wp.element.Fragment,null,choices(true),
-						cropping && area && h('p',null,area.width+' × '+area.height+' px · '+__( 'Drag to move or resize from a corner.', 'wp-nana' )),
-						selected ? button(__( 'Crop again', 'wp-nana' ),()=>{setIndex(-1);setZoom(1);setMsg([]);},'wa-outline') :
+						cropping && area && h('p',null,area.width+' × '+area.height+' px · '+__( 'Drag to move or resize from a corner.', 'nana-image-studio' )),
+						selected ? button(__( 'Crop again', 'nana-image-studio' ),()=>{setIndex(-1);setZoom(1);setMsg([]);},'wa-outline') :
 						h('div',{className:'wa-actions'},
-							button(__( 'Apply crop', 'wp-nana' ),generate,'wa-primary',!area),
-							button(__( 'Cancel', 'wp-nana' ),()=>{setRect(null);changeTool('scene');},'wa-link'))
+							button(__( 'Apply crop', 'nana-image-studio' ),generate,'wa-primary',!area),
+							button(__( 'Cancel', 'nana-image-studio' ),()=>{setRect(null);changeTool('scene');},'wa-link'))
 					) : h(wp.element.Fragment,null,
 					tool==='up' && choices(false),
-					tool==='up' && c.sizes.length===1 && h('p',null,__( 'Choose another model in settings for 2K and 4K.', 'wp-nana' )),
-					h('hr'),tool!=='up' && input(__( 'Prompt library', 'wp-nana' ),{value:preset,onChange:e=>{const n=Number(e.target.value);setPreset(n);setTool('scene');setPrompt(c.prompts[n][1]);}},'select',options(c.prompts.map(([label],i)=>[i,label+(i===c.default?' ★':'')]))),
-					input(__( 'Editing instructions', 'wp-nana' ),{value:prompt,maxLength:3500,rows:5,onChange:e=>setPrompt(e.target.value)},'textarea'),
-					c.strip && h('p',null,__( 'Image metadata is removed before sending.', 'wp-nana' )),
-					h('p',null,__( 'Generation sends the original and instructions to Google Gemini. Charges may apply.', 'wp-nana' )),
-					!c.allowed && h('p',null,__( 'Ask your administrator for access to AI editing.', 'wp-nana' )),
-					c.allowed && !c.source && h('p',null,h('a',{href:c.url||undefined,target:'_blank'},__( 'Gemini key required', 'wp-nana' ))),
-					button(busy==='generate'?__( 'Generating…', 'wp-nana' ):__( 'Generate image', 'wp-nana' ),generate,'wa-primary',!prompt.trim()||!c.source,'star-filled'),
+					tool==='up' && c.sizes.length===1 && h('p',null,__( 'Choose another model in settings for 2K and 4K.', 'nana-image-studio' )),
+					h('hr'),tool!=='up' && input(__( 'Prompt library', 'nana-image-studio' ),{value:preset,onChange:e=>{const n=Number(e.target.value);setPreset(n);setTool('scene');setPrompt(c.prompts[n][1]);}},'select',options(c.prompts.map(([label],i)=>[i,label+(i===c.default?' ★':'')]))),
+					input(__( 'Editing instructions', 'nana-image-studio' ),{value:prompt,maxLength:3500,rows:5,onChange:e=>setPrompt(e.target.value)},'textarea'),
+					c.strip && h('p',null,__( 'Image metadata is removed before sending.', 'nana-image-studio' )),
+					h('p',null,__( 'Generation sends the original and instructions to Google Gemini. Charges may apply.', 'nana-image-studio' )),
+					!c.allowed && h('p',null,__( 'Ask your administrator for access to AI editing.', 'nana-image-studio' )),
+					c.allowed && !c.source && h('p',null,h('a',{href:c.url||undefined,target:'_blank'},__( 'Gemini key required', 'nana-image-studio' ))),
+					button(busy==='generate'?__( 'Generating…', 'nana-image-studio' ):__( 'Generate image', 'nana-image-studio' ),generate,'wa-primary',!prompt.trim()||!c.source,'star-filled'),
 					h('p',null,c.models[c.model])),status(...msg)),
 				h('div',{className:'wa-canvas'},
 					h('div',{className:'wa-line'},h('strong',null,selected?('#'+(index+1)+' · '+selected.size):name),
@@ -221,8 +221,8 @@
 					}:{})},h('img',{src:selected?.url||url,alt:name,draggable:false,onLoad:e=>{if(!selected)setSource({w:e.target.naturalWidth,h:e.target.naturalHeight});},className:drawing?'wa-draw':''}),
 					cropping && frame && cropOverlay(),
 					drawing && region && h('i',{style:{left:region[0]+'%',top:region[1]+'%',width:region[2]+'%',height:region[3]+'%'}}))),
-					h('div',{className:'wa-strip'},[{url},...images].map((img,i)=>h('button',{key:i,disabled:!!busy,className:i===index+1?'wa-selected':'',onClick:()=>{setIndex(i-1);setZoom(1);setMsg([]);}},h('img',{src:img.url,alt:''}),i?('#'+i+(img.saved?' ✓':'')):__( 'Original', 'wp-nana' )))),
-					h('div',{className:'wa-line','aria-live':'polite'},busy?__( 'Processing…', 'wp-nana' ):__( 'This session', 'wp-nana' ),
+					h('div',{className:'wa-strip'},[{url},...images].map((img,i)=>h('button',{key:i,disabled:!!busy,className:i===index+1?'wa-selected':'',onClick:()=>{setIndex(i-1);setZoom(1);setMsg([]);}},h('img',{src:img.url,alt:''}),i?('#'+i+(img.saved?' ✓':'')):__( 'Original', 'nana-image-studio' )))),
+					h('div',{className:'wa-line','aria-live':'polite'},busy?__( 'Processing…', 'nana-image-studio' ):__( 'This session', 'nana-image-studio' ),
 						h('span',null,(tokens===null?'—':tokens)+' token'+(c.rate>0?' · ≈ $'+(images.filter(img=>!img.local).length*c.rate).toFixed(3):''))))));
 	}
 
@@ -262,7 +262,7 @@
 		const logo = document.createElement('img');
 		logo.src = c.icon;
 		logo.alt = '';
-		action.append(logo, __( 'Edit with AI', 'wp-nana' ));
+		action.append(logo, __( 'Edit with AI', 'nana-image-studio' ));
 		action.onclick = async e => {
 			e.preventDefault();
 			e.stopPropagation();

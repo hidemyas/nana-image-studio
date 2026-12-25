@@ -10,29 +10,29 @@ msgstr ""
 "Last-Translator: Yusuf Karagöz\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: 2026-12-25 12:00+0300\n"
-"POT-Creation-Date: 2026-12-25T17:22:17+03:00\n"
-"Project-Id-Version: WP Nana 1.3.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-nana\n"
-"X-Domain: wp-nana\n"
+"POT-Creation-Date: 2026-12-25T23:40:33+03:00\n"
+"Project-Id-Version: Nana Image Studio 1.3.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/nana-image-studio\n"
+"X-Domain: nana-image-studio\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: wp-nana.php:3
-msgid "WP Nana"
-msgstr "WP Nana"
+#: nana-image-studio.php:3
+msgid "Nana Image Studio"
+msgstr "Nana Image Studio"
 
 #. Description of the plugin
-#: wp-nana.php:4
+#: nana-image-studio.php:4
 msgid "Crop photos locally or use Google Gemini to edit product images, remove distractions and upscale photos in the Media Library."
 msgstr "Ortam kütüphanesinde görselleri yerel olarak kırpın veya Google Gemini ile ürün fotoğraflarını düzenleyin, nesneleri kaldırın ve çözünürlüğü artırın."
 
 #. Author of the plugin
-#: wp-nana.php:8
+#: nana-image-studio.php:8
 msgid "Yusuf Karagöz"
 msgstr "Yusuf Karagöz"
 
 #. Author URI of the plugin
-#: wp-nana.php:9
+#: nana-image-studio.php:9
 msgid "https://yusufkaragoz.tr/"
 msgstr "https://yusufkaragoz.tr/"
 
@@ -40,31 +40,31 @@ msgstr "https://yusufkaragoz.tr/"
 msgid "Cannot save the key securely. Enable Sodium or set WP_AI_IMG_API_KEY in wp-config.php."
 msgstr "Anahtar güvenle kaydedilemedi. Sodium eklentisini etkinleştirin veya wp-config.php içinde WP_AI_IMG_API_KEY tanımlayın."
 
-#: access.php:114
+#: access.php:121
 msgid "Usage counter busy. Try again."
 msgstr "Kullanım sayacı meşgul. Tekrar deneyin."
 
-#: access.php:129
+#: access.php:136
 msgid "Site request limit reached or usage could not be recorded."
 msgstr "Site istek sınırına ulaşıldı veya kullanım kaydedilemedi."
 
-#: access.php:145
+#: access.php:152
 msgid "Metadata removal requires GD and an image up to 20 MP."
 msgstr "Üst verileri temizlemek için GD ve en fazla 20 MP boyutunda bir görsel gerekir."
 
-#: access.php:149
+#: access.php:156
 msgid "Could not remove metadata. Nothing was sent."
 msgstr "Üst veriler temizlenemedi. Hiçbir veri gönderilmedi."
 
-#: access.php:161
+#: access.php:168
 msgid "Metadata removal failed or the cleaned image exceeds 9 MB. Nothing was sent."
 msgstr "Üst veriler temizlenemedi veya temizlenen görsel 9 MB sınırını aştı. Hiçbir veri gönderilmedi."
 
-#: access.php:170
-msgid "When an authorized user requests AI editing, WP Nana sends the image, instructions and output preferences to Google Gemini. File metadata may be included if stripping is disabled. Cropping is local. The site stores saved images and aggregate request counts. Unsaved previews remain in the browser until closed."
-msgstr "Yetkili bir kullanıcı AI ile düzenleme istediğinde WP Nana görseli, talimatları ve çıktı tercihlerini Google Gemini’ye gönderir. Temizleme kapatılırsa dosyadaki üst veriler de gönderilebilir. Kırpma yerel olarak yapılır. Site, kaydedilen görselleri ve toplam istek sayılarını saklar. Kaydedilmeyen önizlemeler pencere kapatılana kadar tarayıcıda kalır."
+#: access.php:177
+msgid "When an authorized user requests AI editing, Nana Image Studio sends the image, instructions and output preferences to Google Gemini. File metadata may be included if stripping is disabled. Cropping is local. The site stores saved images and aggregate request counts. Unsaved previews remain in the browser until closed."
+msgstr "Yetkili bir kullanıcı AI ile düzenleme istediğinde Nana Image Studio görseli, talimatları ve çıktı tercihlerini Google Gemini’ye gönderir. Temizleme kapatılırsa dosyadaki üst veriler de gönderilebilir. Kırpma yerel olarak yapılır. Site, kaydedilen görselleri ve toplam istek sayılarını saklar. Kaydedilmeyen önizlemeler pencere kapatılana kadar tarayıcıda kalır."
 
-#: access.php:170
+#: access.php:177
 #: settings.php:114
 msgid "Google Privacy Policy"
 msgstr "Google Gizlilik Politikası"
@@ -158,6 +158,58 @@ msgstr "Görsel değiştirilemedi."
 #: media.php:244
 msgid "Image processing failed."
 msgstr "Görsel işlenemedi."
+
+#: nana-image-studio.php:27
+msgid "Deactivate the old WP Nana to complete the upgrade. Do not delete it before migration."
+msgstr "Güncellemeyi tamamlamak için eski WP Nana eklentisini devre dışı bırakın. Aktarımdan önce silmeyin."
+
+#: nana-image-studio.php:107
+msgid "Studio"
+msgstr "Stüdyo çekimi"
+
+#: nana-image-studio.php:107
+msgid "Preserve product colors, labels and geometry. Use a light gray backdrop, soft studio lighting and a natural contact shadow."
+msgstr "Ürünün rengini, logosunu ve şeklini koru. Açık gri fonda yumuşak stüdyo ışığı ve doğal temas gölgesi kullan."
+
+#: nana-image-studio.php:108
+msgid "Modern gallery"
+msgstr "Modern galeri"
+
+#: nana-image-studio.php:108
+msgid "Center the artwork at eye level on a beige gallery wall. Preserve the design and proportions. Use natural side light."
+msgstr "Tabloyu açık bej bir galeri duvarında göz hizasında ortala. Deseni ve oranları koru. Doğal yan ışık kullan."
+
+#: nana-image-studio.php:109
+msgid "At home"
+msgstr "Ev ortamı"
+
+#: nana-image-studio.php:109
+msgid "Show the product in a warm minimalist living room with oak, cream tones and window light. Keep it in sharp focus."
+msgstr "Ürünü sade, sıcak bir salonda göster. Açık meşe, krem tonlar ve pencereden gelen gün ışığı kullan. Ürün net ve ön planda olsun."
+
+#: nana-image-studio.php:175
+msgid "Settings"
+msgstr "Ayarlar"
+
+#: nana-image-studio.php:259
+msgid "Access denied."
+msgstr "Yetki yok."
+
+#: nana-image-studio.php:264
+msgid "Invalid key or model."
+msgstr "Model veya anahtar geçersiz."
+
+#: nana-image-studio.php:273
+msgid "Invalid prompt."
+msgstr "Geçersiz prompt."
+
+#: nana-image-studio.php:278
+msgid "Select a default prompt."
+msgstr "Varsayılan prompt seçin."
+
+#: nana-image-studio.php:285
+msgid "Enter a name and text for every prompt."
+msgstr "Her prompt için ad ve metin girin."
 
 #: settings.php:28
 msgid "Image studio"
@@ -302,58 +354,6 @@ msgstr "Aylık sınır"
 #: settings.php:122
 msgid "This month"
 msgstr "Bu ay"
-
-#: wp-nana.php:27
-msgid "Deactivate the old WP Nana (wp-ai-img) to complete the upgrade. Do not delete it before migration."
-msgstr "Güncellemeyi tamamlamak için eski WP Nana (wp-ai-img) eklentisini devre dışı bırakın. Aktarımdan önce silmeyin."
-
-#: wp-nana.php:107
-msgid "Studio"
-msgstr "Stüdyo çekimi"
-
-#: wp-nana.php:107
-msgid "Preserve product colors, labels and geometry. Use a light gray backdrop, soft studio lighting and a natural contact shadow."
-msgstr "Ürünün rengini, logosunu ve şeklini koru. Açık gri fonda yumuşak stüdyo ışığı ve doğal temas gölgesi kullan."
-
-#: wp-nana.php:108
-msgid "Modern gallery"
-msgstr "Modern galeri"
-
-#: wp-nana.php:108
-msgid "Center the artwork at eye level on a beige gallery wall. Preserve the design and proportions. Use natural side light."
-msgstr "Tabloyu açık bej bir galeri duvarında göz hizasında ortala. Deseni ve oranları koru. Doğal yan ışık kullan."
-
-#: wp-nana.php:109
-msgid "At home"
-msgstr "Ev ortamı"
-
-#: wp-nana.php:109
-msgid "Show the product in a warm minimalist living room with oak, cream tones and window light. Keep it in sharp focus."
-msgstr "Ürünü sade, sıcak bir salonda göster. Açık meşe, krem tonlar ve pencereden gelen gün ışığı kullan. Ürün net ve ön planda olsun."
-
-#: wp-nana.php:175
-msgid "Settings"
-msgstr "Ayarlar"
-
-#: wp-nana.php:259
-msgid "Access denied."
-msgstr "Yetki yok."
-
-#: wp-nana.php:264
-msgid "Invalid key or model."
-msgstr "Model veya anahtar geçersiz."
-
-#: wp-nana.php:273
-msgid "Invalid prompt."
-msgstr "Geçersiz prompt."
-
-#: wp-nana.php:278
-msgid "Select a default prompt."
-msgstr "Varsayılan prompt seçin."
-
-#: wp-nana.php:285
-msgid "Enter a name and text for every prompt."
-msgstr "Her prompt için ad ve metin girin."
 
 #: studio.js:16
 msgid "Close"

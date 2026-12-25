@@ -48,7 +48,7 @@
 	sync();
 	async function submit(op) {
 		const data = new FormData(form);
-		data.set('action','wp_nana');
+		data.set('action','nana_studio');
 		data.set('op',op);
 		const fields = form.querySelector('fieldset');
 		const save = form.querySelector('[type=submit]');
@@ -64,7 +64,7 @@
 					key.placeholder = result.data ? '••••••••••••' : 'Google AI Studio';
 				}
 				if (clear) {
-					clear.hidden = result.data !== 'WP Nana';
+					clear.hidden = result.data !== 'Nana Image Studio';
 					clear.querySelector('input').checked = false;
 				}
 				source.textContent = result.data ? source.dataset.source+' · '+result.data : source.dataset.empty;

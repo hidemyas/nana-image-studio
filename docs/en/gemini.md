@@ -4,7 +4,7 @@ Scene creation, object removal, background removal and upscaling use Google Gemi
 ## Set up a key
 
 1. Create a project key in [Google AI Studio](https://aistudio.google.com/api-keys). Check model access and [pricing](https://ai.google.dev/gemini-api/docs/pricing).
-2. Under **Settings → WP Nana → Gemini connection**, enter the API key. Choose an **Image model** and click **Save settings**.
+2. Under **Settings → Nana Image Studio → Gemini connection**, enter the API key. Choose an **Image model** and click **Save settings**.
 3. Use **Test connection** to verify model access. This test sends no photo and does not guarantee enough quota for generation.
 4. Set [request limits](privacy.md) before running a single trial with a non-sensitive photo.
 

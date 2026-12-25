@@ -156,3 +156,6 @@ body:has(dialog.wa[open]) {overflow:hidden}
 .wa-bounds [data-corner$=e] {left:100%}
 .wa-bounds [data-corner^=s] {top:100%}
 .wa-bounds [data-corner=ne],.wa-bounds [data-corner=sw] {cursor:nesw-resize}
+
+.wa-settings .wa-brand strong{font-size:23px}
+@media(max-width:620px){.wa .wa-brand strong{font-size:17px;letter-spacing:-.6px}}

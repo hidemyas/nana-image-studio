@@ -1,7 +1,7 @@
 # Yetkiler, gizlilik ve sınırlar
 ## Kim düzenleme yapabilir?
 
-Varsayılan olarak yalnızca yöneticiler AI isteği gönderebilir. **Ayarlar → WP Nana → AI erişimi** bölümünde yalnızca ihtiyaç duyan rolleri seçip kaydedin. Kullanıcı ayrıca dosya yükleyebilmeli ve ilgili ortam kaydını düzenleyebilmelidir. Yerel kırpma için AI izni gerekmez.
+Varsayılan olarak yalnızca yöneticiler AI isteği gönderebilir. **Ayarlar → Nana Image Studio → AI erişimi** bölümünde yalnızca ihtiyaç duyan rolleri seçip kaydedin. Kullanıcı ayrıca dosya yükleyebilmeli ve ilgili ortam kaydını düzenleyebilmelidir. Yerel kırpma için AI izni gerekmez.
 
 ![Rol izinleri, üst veri temizliği ve istek sınırları](../images/screenshot-7.png)
 

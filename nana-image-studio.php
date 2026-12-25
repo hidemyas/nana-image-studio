@@ -1,30 +1,30 @@
 <?php
 /**
- * Plugin Name: WP Nana
+ * Plugin Name: Nana Image Studio
  * Description: Crop photos locally or use Google Gemini to edit product images, remove distractions and upscale photos in the Media Library.
- * Version: 1.3.0
+ * Version: 1.3.1
  * Requires at least: 6.5
  * Requires PHP: 8.0
  * Author: Yusuf Karagöz
  * Author URI: https://yusufkaragoz.tr/
  * License: GPL-2.0-or-later
  * Domain Path: /languages
- * Text Domain: wp-nana
+ * Text Domain: nana-image-studio
  *
- * @package WP_Nana
+ * @package Nana_Image_Studio
  */
 
-namespace YusufKaragoz\Nana;
+namespace YusufKaragoz\NanaStudio;
 
 defined( 'ABSPATH' ) || exit;
 
 // Avoid running the two editors together during an upgrade.
-if ( defined( 'YusufKaragoz\WP_AI_IMG\MODELS' ) || in_array( 'wp-ai-img/wp-ai-img.php', get_option( 'active_plugins', array() ), true ) || ( is_multisite() && isset( get_site_option( 'active_sitewide_plugins', array() )['wp-ai-img/wp-ai-img.php'] ) ) ) {
+if ( in_array( 'wp-nana/wp-nana.php', get_option( 'active_plugins', array() ), true ) || ( is_multisite() && isset( get_site_option( 'active_sitewide_plugins', array() )['wp-nana/wp-nana.php'] ) ) || defined( 'YusufKaragoz\WP_AI_IMG\MODELS' ) || in_array( 'wp-ai-img/wp-ai-img.php', get_option( 'active_plugins', array() ), true ) || ( is_multisite() && isset( get_site_option( 'active_sitewide_plugins', array() )['wp-ai-img/wp-ai-img.php'] ) ) ) {
 	add_action(
 		'admin_notices',
 		static function () {
 			if ( current_user_can( 'activate_plugins' ) ) {
-				wp_admin_notice( esc_html__( 'Deactivate the old WP Nana (wp-ai-img) to complete the upgrade. Do not delete it before migration.', 'wp-nana' ), array( 'type' => 'warning' ) );
+				wp_admin_notice( esc_html__( 'Deactivate the old WP Nana to complete the upgrade. Do not delete it before migration.', 'nana-image-studio' ), array( 'type' => 'warning' ) );
 			}
 		}
 	);
@@ -34,8 +34,8 @@ add_action(
 	'init',
 	static function () {
 		// Prefer community language packs. Include Turkish on private installations too.
-		if ( 'tr_TR' === determine_locale() && ! is_readable( WP_LANG_DIR . '/plugins/wp-nana-tr_TR.mo' ) ) {
-			load_textdomain( 'wp-nana', __DIR__ . '/languages/wp-nana-tr_TR.mo' );
+		if ( 'tr_TR' === determine_locale() && ! is_readable( WP_LANG_DIR . '/plugins/nana-image-studio-tr_TR.mo' ) ) {
+			load_textdomain( 'nana-image-studio', __DIR__ . '/languages/nana-image-studio-tr_TR.mo' );
 		}
 		if ( is_admin() && current_user_can( 'manage_options' ) ) {
 			migrate();
@@ -85,7 +85,7 @@ function fail( $message, $status = 400 ) {
  * @param string $name Field name.
  */
 function field( $name ) {
-	if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'wp_nana' ) ) {
+	if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'nana_studio' ) ) {
 		return '';
 	}
 	return isset( $_POST[ $name ] ) && is_string( $_POST[ $name ] ) ? sanitize_text_field( wp_unslash( $_POST[ $name ] ) ) : '';
@@ -95,7 +95,7 @@ function field( $name ) {
  * Get saved preferences with localized defaults.
  */
 function config() {
-	return get_option( 'wp_nana_options', array() ) + array(
+	return get_option( 'nana_studio_options', array() ) + array(
 		'model'   => array_key_first( MODELS ),
 		'default' => 0,
 		'rate'    => 0,
@@ -104,9 +104,9 @@ function config() {
 		'monthly' => 0,
 		'strip'   => true,
 		'prompts' => array(
-			array( __( 'Studio', 'wp-nana' ), __( 'Preserve product colors, labels and geometry. Use a light gray backdrop, soft studio lighting and a natural contact shadow.', 'wp-nana' ) ),
-			array( __( 'Modern gallery', 'wp-nana' ), __( 'Center the artwork at eye level on a beige gallery wall. Preserve the design and proportions. Use natural side light.', 'wp-nana' ) ),
-			array( __( 'At home', 'wp-nana' ), __( 'Show the product in a warm minimalist living room with oak, cream tones and window light. Keep it in sharp focus.', 'wp-nana' ) ),
+			array( __( 'Studio', 'nana-image-studio' ), __( 'Preserve product colors, labels and geometry. Use a light gray backdrop, soft studio lighting and a natural contact shadow.', 'nana-image-studio' ) ),
+			array( __( 'Modern gallery', 'nana-image-studio' ), __( 'Center the artwork at eye level on a beige gallery wall. Preserve the design and proportions. Use natural side light.', 'nana-image-studio' ) ),
+			array( __( 'At home', 'nana-image-studio' ), __( 'Show the product in a warm minimalist living room with oak, cream tones and window light. Keep it in sharp focus.', 'nana-image-studio' ) ),
 		),
 	);
 }
@@ -119,11 +119,11 @@ function key_info() {
 		return array( WP_AI_IMG_API_KEY, 'wp-config.php' );
 	}
 	$key = saved_key();
-	if ( ! $key && get_option( 'wp_nana_key' ) ) {
-		return array( '', 'WP Nana' );
+	if ( ! $key && get_option( 'nana_studio_key' ) ) {
+		return array( '', 'Nana Image Studio' );
 	}
 	if ( $key ) {
-		return array( $key, 'WP Nana' );
+		return array( $key, 'Nana Image Studio' );
 	}
 	$auth = function_exists( 'wp_get_connector' ) ? ( wp_get_connector( 'google' )['authentication'] ?? array() ) : array();
 	if ( ! empty( $auth['constant_name'] ) && defined( $auth['constant_name'] ) ) {
@@ -154,17 +154,17 @@ function logo_url( $compact = false ) {
  * @param bool $settings Load the settings view.
  */
 function enqueue_assets( $settings ) {
-	$handle = $settings ? 'wp-nana-settings' : 'wp-nana-studio';
-	wp_register_style( $handle, false, array( 'dashicons' ), '1.3.0' );
+	$handle = $settings ? 'nana-image-studio-settings' : 'nana-image-studio-studio';
+	wp_register_style( $handle, false, array( 'dashicons' ), '1.3.1' );
 	wp_enqueue_style( $handle );
 	wp_add_inline_style( $handle, file_get_contents( __DIR__ . '/studio.css' ) );
 	$src = $settings ? false : plugins_url( 'studio.js', __FILE__ );
-	wp_register_script( $handle, $src, $settings ? array() : array( 'wp-element', 'wp-api-fetch', 'wp-i18n' ), '1.3.0', true );
+	wp_register_script( $handle, $src, $settings ? array() : array( 'wp-element', 'wp-api-fetch', 'wp-i18n' ), '1.3.1', true );
 	wp_enqueue_script( $handle );
 	if ( $settings ) {
 		wp_add_inline_script( $handle, file_get_contents( __DIR__ . '/settings.js' ) );
 	} else {
-		wp_set_script_translations( $handle, 'wp-nana', __DIR__ . '/languages' );
+		wp_set_script_translations( $handle, 'nana-image-studio', __DIR__ . '/languages' );
 	}
 }
 
@@ -172,7 +172,7 @@ add_filter(
 	'plugin_action_links_' . plugin_basename( __FILE__ ),
 	static function ( $links ) {
 		if ( current_user_can( 'manage_options' ) ) {
-			array_unshift( $links, '<a href="' . esc_url( admin_url( 'options-general.php?page=wp-nana' ) ) . '">' . esc_html__( 'Settings', 'wp-nana' ) . '</a>' );
+			array_unshift( $links, '<a href="' . esc_url( admin_url( 'options-general.php?page=nana-image-studio' ) ) . '">' . esc_html__( 'Settings', 'nana-image-studio' ) . '</a>' );
 		}
 		return $links;
 	}
@@ -182,10 +182,10 @@ add_action(
 	'admin_menu',
 	static function () {
 		$page = add_options_page(
-			'WP Nana',
-			'WP Nana',
+			'Nana Image Studio',
+			'Nana Image Studio',
 			'manage_options',
-			'wp-nana',
+			'nana-image-studio',
 			static function () {
 				require_once __DIR__ . '/settings.php';
 				settings_page();
@@ -205,7 +205,7 @@ add_action(
 add_action(
 	'admin_enqueue_scripts',
 	static function ( $hook ) {
-		if ( ! current_user_can( 'upload_files' ) || 'wp-nana' === ( $GLOBALS['plugin_page'] ?? '' ) ) {
+		if ( ! current_user_can( 'upload_files' ) || 'nana-image-studio' === ( $GLOBALS['plugin_page'] ?? '' ) ) {
 			return;
 		}
 		$screen = get_current_screen();
@@ -224,15 +224,15 @@ add_action(
 		$data = array_intersect_key( $config, array_flip( array( 'prompts', 'default', 'rate', 'model' ) ) ) + array(
 			'icon'    => logo_url( true ),
 			'logo'    => logo_url(),
-			'nonce'   => wp_create_nonce( 'wp_nana' ),
+			'nonce'   => wp_create_nonce( 'nana_studio' ),
 			'strip'   => $config['strip'],
 			'models'  => MODELS,
 			'sizes'   => output_sizes( $config['model'] ),
 			'source'  => $source[0] ? $source[1] : '',
 			'allowed' => $allowed,
-			'url'     => current_user_can( 'manage_options' ) ? admin_url( 'options-general.php?page=wp-nana' ) : '',
+			'url'     => current_user_can( 'manage_options' ) ? admin_url( 'options-general.php?page=nana-image-studio' ) : '',
 		);
-		wp_add_inline_script( 'wp-nana-studio', 'window.wpAiImg=' . wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
+		wp_add_inline_script( 'nana-image-studio-studio', 'window.wpAiImg=' . wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
 	},
 	99
 );
@@ -240,28 +240,28 @@ add_action(
 require_once __DIR__ . '/gemini.php';
 require_once __DIR__ . '/media.php';
 
-add_action( 'wp_ajax_wp_nana', __NAMESPACE__ . '\\handle_request' );
-add_action( 'admin_post_wp_nana_save', __NAMESPACE__ . '\\handle_request' );
+add_action( 'wp_ajax_nana_studio', __NAMESPACE__ . '\\handle_request' );
+add_action( 'admin_post_nana_studio_save', __NAMESPACE__ . '\\handle_request' );
 
 /**
  * Dispatch authenticated settings and media requests.
  */
 function handle_request() {
 	if ( wp_doing_ajax() ) {
-		check_ajax_referer( 'wp_nana', 'nonce' );
+		check_ajax_referer( 'nana_studio', 'nonce' );
 		$op = field( 'op' );
 	} else {
-		check_admin_referer( 'wp_nana', 'nonce' );
+		check_admin_referer( 'nana_studio', 'nonce' );
 		$op = 'settings';
 	}
 	if ( in_array( $op, array( 'test', 'settings' ), true ) ) {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			fail( __( 'Access denied.', 'wp-nana' ), 403 );
+			fail( __( 'Access denied.', 'nana-image-studio' ), 403 );
 		}
 		$model = field( 'model' );
 		$key   = field( 'key' );
 		if ( ! is_string( $model ) || ! isset( MODELS[ $model ] ) || ( $key && ! preg_match( '/^[a-zA-Z0-9_.-]{10,512}$/D', $key ) ) ) {
-			fail( __( 'Invalid key or model.', 'wp-nana' ) );
+			fail( __( 'Invalid key or model.', 'nana-image-studio' ) );
 		}
 		if ( 'test' === $op ) {
 			gemini( $model, $key ? $key : key_info()[0] );
@@ -270,19 +270,19 @@ function handle_request() {
 		$titles = map_deep( wp_unslash( $_POST['titles'] ?? array() ), 'sanitize_text_field' );
 		$texts  = map_deep( wp_unslash( $_POST['texts'] ?? array() ), 'sanitize_textarea_field' );
 		if ( ! is_array( $titles ) || ! is_array( $texts ) || count( $titles ) !== count( $texts ) ) {
-			fail( __( 'Invalid prompt.', 'wp-nana' ) );
+			fail( __( 'Invalid prompt.', 'nana-image-studio' ) );
 		}
 		$rows    = array_map( null, $titles, $texts );
 		$default = absint( field( 'default' ) );
 		if ( ! is_array( $rows ) || array_values( $rows ) !== $rows || count( $rows ) > 50 || ! isset( $rows[ $default ] ) ) {
-			fail( __( 'Select a default prompt.', 'wp-nana' ) );
+			fail( __( 'Select a default prompt.', 'nana-image-studio' ) );
 		}
 		$prompts = array();
 		foreach ( array_values( $rows ) as $row ) {
 			$name = sanitize_text_field( $row[0] ?? '' );
 			$text = sanitize_textarea_field( $row[1] ?? '' );
 			if ( ! $name || ! $text || strlen( $text ) > 12000 ) {
-				fail( __( 'Enter a name and text for every prompt.', 'wp-nana' ) );
+				fail( __( 'Enter a name and text for every prompt.', 'nana-image-studio' ) );
 			}
 			$prompts[] = array( $name, $text );
 		}
@@ -296,11 +296,11 @@ function handle_request() {
 				fail( error_key() );
 			}
 		} elseif ( field( 'clear' ) ) {
-			delete_option( 'wp_nana_key' );
+			delete_option( 'nana_studio_key' );
 		}
-		update_option( 'wp_nana_options', compact( 'prompts', 'default', 'model', 'rate', 'daily', 'monthly', 'strip', 'roles' ), false );
+		update_option( 'nana_studio_options', compact( 'prompts', 'default', 'model', 'rate', 'daily', 'monthly', 'strip', 'roles' ), false );
 		if ( ! wp_doing_ajax() ) {
-			wp_safe_redirect( add_query_arg( 'wpai_saved', wp_create_nonce( 'wp_nana_saved' ), admin_url( 'options-general.php?page=wp-nana' ) ) );
+			wp_safe_redirect( add_query_arg( 'wpai_saved', wp_create_nonce( 'nana_studio_saved' ), admin_url( 'options-general.php?page=nana-image-studio' ) ) );
 			exit;
 		}
 		wp_send_json_success( key_info()[1] );

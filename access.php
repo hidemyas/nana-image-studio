@@ -2,10 +2,10 @@
 /**
  * Credentials, upgrade and site-wide usage policy.
  *
- * @package WP_Nana
+ * @package Nana_Image_Studio
  */
 
-namespace YusufKaragoz\Nana;
+namespace YusufKaragoz\NanaStudio;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
  * Return the key encryption error shown to administrators.
  */
 function error_key() {
-	return __( 'Cannot save the key securely. Enable Sodium or set WP_AI_IMG_API_KEY in wp-config.php.', 'wp-nana' );
+	return __( 'Cannot save the key securely. Enable Sodium or set WP_AI_IMG_API_KEY in wp-config.php.', 'nana-image-studio' );
 }
 
 /**
@@ -34,14 +34,14 @@ function store_key( $value ) {
 	}
 	$nonce = random_bytes( SODIUM_CRYPTO_SECRETBOX_NONCEBYTES );
 	$blob  = $nonce . sodium_crypto_secretbox( $value, $nonce, site_secret() );
-	return update_option( 'wp_nana_key', bin2hex( $blob ), false );
+	return update_option( 'nana_studio_key', bin2hex( $blob ), false );
 }
 
 /**
  * Never fall back to a plaintext copy if decryption fails.
  */
 function saved_key() {
-	$value = get_option( 'wp_nana_key', '' );
+	$value = get_option( 'nana_studio_key', '' );
 	if ( ! is_string( $value ) || ! $value || ! function_exists( 'sodium_crypto_secretbox_open' ) || ! ctype_xdigit( $value ) || strlen( $value ) % 2 || strlen( $value ) < 82 ) {
 		return '';
 	}
@@ -55,15 +55,22 @@ function saved_key() {
  * Import once per site, after the legacy plugin is disabled.
  */
 function migrate() {
-	if ( get_option( 'wp_nana_migrated' ) ) {
+	if ( get_option( 'nana_studio_migrated' ) ) {
 		return;
+	}
+	// Import 1.3.0 separately so its uninstaller cannot delete the new settings.
+	foreach ( array( 'options', 'key', 'usage' ) as $suffix ) {
+		$previous = get_option( 'wp_nana_' . $suffix );
+		if ( false !== $previous ) {
+			add_option( 'nana_studio_' . $suffix, $previous, '', false );
+		}
 	}
 	$old = get_option( 'wpai_img_options' );
 	if ( is_array( $old ) ) {
-		add_option( 'wp_nana_options', array_intersect_key( $old, array_flip( array( 'prompts', 'rate', 'default', 'model' ) ) ), '', false );
+		add_option( 'nana_studio_options', array_intersect_key( $old, array_flip( array( 'prompts', 'rate', 'default', 'model' ) ) ), '', false );
 	}
 	$key = get_option( 'wpai_img_key', '' );
-	if ( $key && ! get_option( 'wp_nana_key' ) && ! store_key( $key ) ) {
+	if ( $key && ! get_option( 'nana_studio_key' ) && ! store_key( $key ) ) {
 		add_action(
 			'admin_notices',
 			static function () {
@@ -77,7 +84,7 @@ function migrate() {
 	if ( $key && hash_equals( $key, saved_key() ) ) {
 		delete_option( 'wpai_img_key' );
 	}
-	add_option( 'wp_nana_migrated', 1, '', false );
+	add_option( 'nana_studio_migrated', 1, '', false );
 }
 
 /**
@@ -91,7 +98,7 @@ function can_generate() {
  * Calculate period rollover using the site timezone.
  */
 function usage() {
-	$counts = get_option( 'wp_nana_usage', array() );
+	$counts = get_option( 'nana_studio_usage', array() );
 	$today  = wp_date( 'Y-m-d' );
 	$month  = substr( $today, 0, 7 );
 	return array(
@@ -106,12 +113,12 @@ function usage() {
  * Reserve a request before connecting. No lock is held during network I/O.
  */
 function reserve_request() {
-	$lock = (int) get_option( 'wp_nana_lock', 0 );
+	$lock = (int) get_option( 'nana_studio_lock', 0 );
 	if ( $lock && $lock < time() - 60 ) {
-		delete_option( 'wp_nana_lock' );
+		delete_option( 'nana_studio_lock' );
 	}
-	if ( ! add_option( 'wp_nana_lock', time(), '', false ) ) {
-		fail( __( 'Usage counter busy. Try again.', 'wp-nana' ), 429 );
+	if ( ! add_option( 'nana_studio_lock', time(), '', false ) ) {
+		fail( __( 'Usage counter busy. Try again.', 'nana-image-studio' ), 429 );
 	}
 	try {
 		$counts = usage();
@@ -120,13 +127,13 @@ function reserve_request() {
 		if ( ! $full ) {
 			++$counts['daily'];
 			++$counts['monthly'];
-			$full = ! update_option( 'wp_nana_usage', $counts, false );
+			$full = ! update_option( 'nana_studio_usage', $counts, false );
 		}
 	} finally {
-		delete_option( 'wp_nana_lock' );
+		delete_option( 'nana_studio_lock' );
 	}
 	if ( $full ) {
-		fail( __( 'Site request limit reached or usage could not be recorded.', 'wp-nana' ), 429 );
+		fail( __( 'Site request limit reached or usage could not be recorded.', 'nana-image-studio' ), 429 );
 	}
 }
 
@@ -142,11 +149,11 @@ function image_input( $file ) {
 	}
 	$size = wp_getimagesize( $file );
 	if ( ! $size || $size[0] * $size[1] > 20000000 || ! function_exists( 'imagecreatefromstring' ) ) {
-		fail( __( 'Metadata removal requires GD and an image up to 20 MP.', 'wp-nana' ) );
+		fail( __( 'Metadata removal requires GD and an image up to 20 MP.', 'nana-image-studio' ) );
 	}
 	$image = imagecreatefromstring( $bytes );
 	if ( ! $image ) {
-		fail( __( 'Could not remove metadata. Nothing was sent.', 'wp-nana' ) );
+		fail( __( 'Could not remove metadata. Nothing was sent.', 'nana-image-studio' ) );
 	}
 	imagesavealpha( $image, true );
 	ob_start();
@@ -158,7 +165,7 @@ function image_input( $file ) {
 	};
 	$clean = ob_get_clean();
 	if ( ! $ok || ! $clean || strlen( $clean ) > 9 * MB_IN_BYTES ) {
-		fail( __( 'Metadata removal failed or the cleaned image exceeds 9 MB. Nothing was sent.', 'wp-nana' ) );
+		fail( __( 'Metadata removal failed or the cleaned image exceeds 9 MB. Nothing was sent.', 'nana-image-studio' ) );
 	}
 	return $clean;
 }
@@ -167,7 +174,7 @@ add_action(
 	'admin_init',
 	static function () {
 		if ( current_user_can( 'manage_options' ) && function_exists( 'wp_add_privacy_policy_content' ) ) {
-			wp_add_privacy_policy_content( 'WP Nana', '<p>' . esc_html__( 'When an authorized user requests AI editing, WP Nana sends the image, instructions and output preferences to Google Gemini. File metadata may be included if stripping is disabled. Cropping is local. The site stores saved images and aggregate request counts. Unsaved previews remain in the browser until closed.', 'wp-nana' ) . ' <a href="https://policies.google.com/privacy">' . esc_html__( 'Google Privacy Policy', 'wp-nana' ) . '</a></p>' );
+			wp_add_privacy_policy_content( 'Nana Image Studio', '<p>' . esc_html__( 'When an authorized user requests AI editing, Nana Image Studio sends the image, instructions and output preferences to Google Gemini. File metadata may be included if stripping is disabled. Cropping is local. The site stores saved images and aggregate request counts. Unsaved previews remain in the browser until closed.', 'nana-image-studio' ) . ' <a href="https://policies.google.com/privacy">' . esc_html__( 'Google Privacy Policy', 'nana-image-studio' ) . '</a></p>' );
 		}
 	}
 );

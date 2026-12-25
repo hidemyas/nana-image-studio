@@ -1,10 +1,10 @@
-=== WP Nana ===
+=== Nana Image Studio ===
 Contributors: yusufkaragoz
 Tags: image editor, media library, image crop, gemini, product photography
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Crop photos locally or use Google Gemini to edit product images, remove distract
 
 == Description ==
 
-WP Nana opens a studio after a supported upload. You can keep the original or edit it immediately. To edit an existing image, open its attachment details in Media Library grid view and select Edit with AI.
+Nana Image Studio opens a studio after a supported upload. You can keep the original or edit it immediately. To edit an existing image, open its attachment details in Media Library grid view and select Edit with AI.
 
 * Drag and resize a free crop or choose one of nine aspect ratios. Crop previews use the WordPress image editor without an API key.
 * Save prompt presets and select a default for new scenes.
@@ -21,19 +21,19 @@ WP Nana opens a studio after a supported upload. You can keep the original or ed
 * Allow additional roles, set site-wide request limits and see reported tokens and an optional approximate cost.
 * English and Turkish interfaces are included. Saved prompts remain in their original language.
 
-WP Nana is an independent project by Yusuf Karagöz. It is not affiliated with Google.
+Nana Image Studio is an independent project by Yusuf Karagöz. It is not affiliated with Google.
 
 == Installation ==
 
-1. Install and activate WP Nana. Open Settings > WP Nana.
+1. Install and activate Nana Image Studio. Open Settings > Nana Image Studio.
 2. For AI editing, create a [Google AI Studio key](https://aistudio.google.com/api-keys). Billing or a paid plan may be required. Check [Gemini pricing](https://ai.google.dev/gemini-api/docs/pricing).
 3. Use the WP_AI_IMG_API_KEY constant in wp-config.php, save a key in settings, or configure a compatible WordPress Google connector. That is the order of precedence. Test the selected model and save settings. The test checks model access only.
 4. Choose the permitted roles and limits. Only administrators can request generation by default. Upload and edit permissions are required.
 5. Upload a local JPEG, PNG or WebP. AI inputs must fit 9 MB before and after metadata removal. Cropping and metadata removal support sources up to 20 megapixels. Metadata removal requires GD. WordPress, PHP and hosting limits also apply.
 
-= Upgrading from the private wp-ai-img package =
+= Upgrading from the private wp-ai-img or wp-nana packages =
 
-Deactivate the old plugin without deleting it. Install WP Nana and visit its settings as an administrator on each site. Check your model, prompts and key before removing the old package. A previously saved key is removed from the old option after successful encrypted migration. Keep a backup. Review role permissions before allowing paid use.
+Deactivate the old plugin without deleting it. Install Nana Image Studio and visit its settings as an administrator on each site. Check your model, prompts and key before removing the old package. A previously saved key is removed from the old option after successful encrypted migration. Keep a backup. Review role permissions before allowing paid use.
 
 == External services ==
 
@@ -73,6 +73,9 @@ The settings key is encrypted using Sodium and a secret derived from WordPress s
 8. Crop on a narrow screen.
 
 == Changelog ==
+
+= 1.3.1 =
+* Renamed the plugin to Nana Image Studio and added migration from the private 1.3.0 package.
 
 = 1.3.0 =
 * Added encrypted credentials, role permissions, site request limits, optional metadata removal and privacy policy text.

@@ -2,10 +2,10 @@
 /**
  * Gemini requests and validation of returned images.
  *
- * @package WP_Nana
+ * @package Nana_Image_Studio
  */
 
-namespace YusufKaragoz\Nana;
+namespace YusufKaragoz\NanaStudio;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
  */
 function gemini( $model, $key, $payload = null ) {
 	if ( ! $key ) {
-		fail( __( 'Missing Gemini API key.', 'wp-nana' ) );
+		fail( __( 'Missing Gemini API key.', 'nana-image-studio' ) );
 	}
 	$url  = 'https://generativelanguage.googleapis.com/v1beta/';
 	$args = array(
@@ -41,10 +41,10 @@ function gemini( $model, $key, $payload = null ) {
 	$status = wp_remote_retrieve_response_code( $response );
 	$json   = json_decode( wp_remote_retrieve_body( $response ), true );
 	if ( 429 === $status ) {
-		fail( __( 'Gemini quota reached. Try later.', 'wp-nana' ), 429 );
+		fail( __( 'Gemini quota reached. Try later.', 'nana-image-studio' ), 429 );
 	}
 	if ( 200 !== $status || ! is_array( $json ) || ( ! $payload && empty( $json['name'] ) ) ) {
-		fail( __( 'Check connectivity, API key and model access.', 'wp-nana' ) . ' (' . $status . ')', 502 );
+		fail( __( 'Check connectivity, API key and model access.', 'nana-image-studio' ) . ' (' . $status . ')', 502 );
 	}
 	return $json;
 }
@@ -56,23 +56,23 @@ function gemini( $model, $key, $payload = null ) {
  * @param string $session Session token.
  */
 function generate( $file, $session ) {
-	check_ajax_referer( 'wp_nana', 'nonce' );
+	check_ajax_referer( 'nana_studio', 'nonce' );
 	if ( ! can_generate() ) {
-		fail( __( 'AI access denied.', 'wp-nana' ), 403 );
+		fail( __( 'AI access denied.', 'nana-image-studio' ), 403 );
 	}
 	$model  = config()['model'];
 	$prompt = sanitize_textarea_field( wp_unslash( $_POST['prompt'] ?? '' ) );
 	if ( ! $prompt || strlen( $prompt ) > 16000 || filesize( $file ) > 9 * MB_IN_BYTES ) {
-		fail( __( 'Check prompt and image size (9 MB maximum).', 'wp-nana' ) );
+		fail( __( 'Check prompt and image size (9 MB maximum).', 'nana-image-studio' ) );
 	}
 	$format = array( 'type' => 'image' );
 	if ( 'crop' === field( 'tool' ) ) {
-		fail( __( 'Reopen the crop tool.', 'wp-nana' ) );
+		fail( __( 'Reopen the crop tool.', 'nana-image-studio' ) );
 	}
 	if ( 'up' === field( 'tool' ) ) {
 		$target = field( 'target' );
 		if ( ! in_array( $target, output_sizes( $model ), true ) ) {
-			fail( __( 'Choose a supported size for this model.', 'wp-nana' ) );
+			fail( __( 'Choose a supported size for this model.', 'nana-image-studio' ) );
 		}
 		$format['image_size'] = 'gemini-3.1-flash-lite-image' === $model ? '1024px' : $target;
 	}
@@ -85,11 +85,11 @@ function generate( $file, $session ) {
 	$limit = 'wpai_limit_' . get_current_user_id();
 	$count = (int) get_transient( $limit );
 	if ( $count >= 15 ) {
-		fail( __( 'Wait one minute.', 'wp-nana' ), 429 );
+		fail( __( 'Wait one minute.', 'nana-image-studio' ), 429 );
 	}
 	$key = key_info()[0];
 	if ( ! $key ) {
-		fail( __( 'Missing Gemini API key.', 'wp-nana' ) );
+		fail( __( 'Missing Gemini API key.', 'nana-image-studio' ) );
 	}
 	$input = image_input( $file );
 	reserve_request();
@@ -137,7 +137,7 @@ function generate( $file, $session ) {
 		}
 	}
 	if ( ! $images ) {
-		fail( __( 'No usable image returned. Try another prompt or a smaller output.', 'wp-nana' ) );
+		fail( __( 'No usable image returned. Try another prompt or a smaller output.', 'nana-image-studio' ) );
 	}
 	wp_send_json_success(
 		array(

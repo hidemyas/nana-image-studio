@@ -4,7 +4,7 @@ Sahne oluşturma, nesne ve arka plan kaldırma ile çözünürlük artırma Goog
 ## Anahtarı tanımlayın
 
 1. [Google AI Studio](https://aistudio.google.com/api-keys) üzerinden projeniz için anahtar oluşturun. Seçtiğiniz modelin erişimini ve [ücretlerini](https://ai.google.dev/gemini-api/docs/pricing) kontrol edin.
-2. **Ayarlar → WP Nana → Gemini bağlantısı** bölümünde API anahtarını girin. **Görsel modeli** seçip **Ayarları kaydet** düğmesine basın.
+2. **Ayarlar → Nana Image Studio → Gemini bağlantısı** bölümünde API anahtarını girin. **Görsel modeli** seçip **Ayarları kaydet** düğmesine basın.
 3. **Bağlantıyı test et** ile seçili modele erişimi doğrulayın. Bu test bir fotoğraf göndermez ve üretim kotasının yeterli olduğunu garanti etmez.
 4. Hassas bilgi içermeyen bir fotoğrafta tek bir deneme yapın. Üretimden önce [istek sınırlarını](privacy.md) belirleyin.
 

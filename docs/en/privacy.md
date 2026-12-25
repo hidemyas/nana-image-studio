@@ -1,7 +1,7 @@
 # Permissions, privacy and limits
 ## Who can edit?
 
-Only administrators can generate images by default. Under **Settings → WP Nana → AI access**, enable only the roles that need it and save. Users also need upload permission and permission to edit the attachment. Local crops require no AI permission.
+Only administrators can generate images by default. Under **Settings → Nana Image Studio → AI access**, enable only the roles that need it and save. Users also need upload permission and permission to edit the attachment. Local crops require no AI permission.
 
 ![Roles, metadata removal and request limits](../images/screenshot-7.png)
 
