@@ -21,7 +21,7 @@ Kütüphaneyi yenileyin, güncel dosyayı açıp düzenlemeyi yeniden uygulayın
 
 ## Destek isteyin
 
-[GitHub’da sorun bildirin](https://github.com/hidemyas/wp-nana/issues/new) veya [WhatsApp üzerinden yazın](https://wa.me/905102207550?text=Merhaba%2C%20WP%20Nana%20i%C3%A7in%20destek%20almak%20istiyorum.). WordPress, PHP ve WP Nana sürümlerini, görsel biçimi ve boyutunu, izlediğiniz adımları ve hatayı paylaşın. API anahtarı, özel görsel veya oturum bilgisi göndermeyin.
+[GitHub’da sorun bildirin](https://github.com/hidemyas/wp-nana/issues/new) veya [WhatsApp üzerinden yazın](https://wa.me/905102207550?text=Merhaba%20Yusuf%2C%20WP%20Nana%20hakk%C4%B1nda%20destek%20almak%20istiyorum.). WordPress, PHP ve WP Nana sürümlerini, görsel biçimi ve boyutunu, izlediğiniz adımları ve hatayı paylaşın. API anahtarı, özel görsel veya oturum bilgisi göndermeyin.
 
 ---
 

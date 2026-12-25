@@ -21,7 +21,7 @@ Refresh the library, open the current attachment and repeat the edit. Unsaved re
 
 ## Get support
 
-[Open a GitHub issue](https://github.com/hidemyas/wp-nana/issues/new) or [contact me on WhatsApp](https://wa.me/905102207550?text=Hello%2C%20I%20need%20help%20with%20WP%20Nana.). Include WordPress, PHP and plugin versions, file type and size, steps and error text. Never share keys, private images or session details.
+[Open a GitHub issue](https://github.com/hidemyas/wp-nana/issues/new) or [contact me on WhatsApp](https://wa.me/905102207550?text=Hi%20Yusuf%2C%20I%20need%20help%20with%20WP%20Nana.). Include WordPress, PHP and plugin versions, file type and size, steps and error text. Never share keys, private images or session details.
 
 ---
 
