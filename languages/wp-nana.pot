@@ -1,0 +1,519 @@
+# Copyright (C) 2026 Yusuf Karagöz
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-25T17:22:17+03:00\n"
+"Project-Id-Version: WP Nana 1.3.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-nana\n"
+"X-Domain: wp-nana\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: wp-nana.php:3
+msgid "WP Nana"
+msgstr ""
+
+#. Description of the plugin
+#: wp-nana.php:4
+msgid "Crop photos locally or use Google Gemini to edit product images, remove distractions and upscale photos in the Media Library."
+msgstr ""
+
+#. Author of the plugin
+#: wp-nana.php:8
+msgid "Yusuf Karagöz"
+msgstr ""
+
+#. Author URI of the plugin
+#: wp-nana.php:9
+msgid "https://yusufkaragoz.tr/"
+msgstr ""
+
+#: access.php:16
+msgid "Cannot save the key securely. Enable Sodium or set WP_AI_IMG_API_KEY in wp-config.php."
+msgstr ""
+
+#: access.php:114
+msgid "Usage counter busy. Try again."
+msgstr ""
+
+#: access.php:129
+msgid "Site request limit reached or usage could not be recorded."
+msgstr ""
+
+#: access.php:145
+msgid "Metadata removal requires GD and an image up to 20 MP."
+msgstr ""
+
+#: access.php:149
+msgid "Could not remove metadata. Nothing was sent."
+msgstr ""
+
+#: access.php:161
+msgid "Metadata removal failed or the cleaned image exceeds 9 MB. Nothing was sent."
+msgstr ""
+
+#: access.php:170
+msgid "When an authorized user requests AI editing, WP Nana sends the image, instructions and output preferences to Google Gemini. File metadata may be included if stripping is disabled. Cropping is local. The site stores saved images and aggregate request counts. Unsaved previews remain in the browser until closed."
+msgstr ""
+
+#: access.php:170
+#: settings.php:114
+msgid "Google Privacy Policy"
+msgstr ""
+
+#: gemini.php:21
+#: gemini.php:92
+msgid "Missing Gemini API key."
+msgstr ""
+
+#: gemini.php:44
+msgid "Gemini quota reached. Try later."
+msgstr ""
+
+#: gemini.php:47
+msgid "Check connectivity, API key and model access."
+msgstr ""
+
+#: gemini.php:61
+msgid "AI access denied."
+msgstr ""
+
+#: gemini.php:66
+msgid "Check prompt and image size (9 MB maximum)."
+msgstr ""
+
+#: gemini.php:70
+msgid "Reopen the crop tool."
+msgstr ""
+
+#: gemini.php:75
+msgid "Choose a supported size for this model."
+msgstr ""
+
+#: gemini.php:88
+msgid "Wait one minute."
+msgstr ""
+
+#: gemini.php:140
+msgid "No usable image returned. Try another prompt or a smaller output."
+msgstr ""
+
+#: media.php:60
+msgid "Check the crop area and source dimensions (20 MP maximum)."
+msgstr ""
+
+#: media.php:64
+msgid "WordPress could not crop this image."
+msgstr ""
+
+#: media.php:80
+msgid "Could not create the crop preview."
+msgstr ""
+
+#: media.php:107
+msgid "You cannot edit this image."
+msgstr ""
+
+#: media.php:116
+#: media.php:140
+msgid "Session expired."
+msgstr ""
+
+#: media.php:122
+msgid "Local JPEG, PNG or WebP required."
+msgstr ""
+
+#: media.php:147
+msgid "Source image changed."
+msgstr ""
+
+#: media.php:159
+msgid "Cannot verify generated image. Check upload limits."
+msgstr ""
+
+#: media.php:163
+msgid "Unsupported image format."
+msgstr ""
+
+#: media.php:176
+msgid "Upload failed."
+msgstr ""
+
+#: media.php:195
+msgid "Could not create copy."
+msgstr ""
+
+#: media.php:217
+msgid "Replacement failed."
+msgstr ""
+
+#: media.php:244
+msgid "Image processing failed."
+msgstr ""
+
+#: settings.php:28
+msgid "Image studio"
+msgstr ""
+
+#: settings.php:34
+msgid "Gemini connection"
+msgstr ""
+
+#: settings.php:38
+msgid "The saved key cannot be decrypted. Enter it again or remove it."
+msgstr ""
+
+#: settings.php:38
+#: settings.php:39
+msgid "Key source"
+msgstr ""
+
+#: settings.php:38
+#: settings.php:39
+msgid "Not connected"
+msgstr ""
+
+#: settings.php:42
+msgid "API key"
+msgstr ""
+
+#: settings.php:45
+msgid "Remove saved key"
+msgstr ""
+
+#: settings.php:47
+msgid "Falls back to the WordPress Google connector when no key is saved."
+msgstr ""
+
+#: settings.php:48
+msgid "Image model"
+msgstr ""
+
+#: settings.php:55
+msgid "Test connection"
+msgstr ""
+
+#: settings.php:57
+msgid "Estimated USD per image"
+msgstr ""
+
+#: settings.php:60
+msgid "Set to 0 to hide estimates. Token counts come from Gemini."
+msgstr ""
+
+#: settings.php:61
+msgid "Gemini pricing ↗"
+msgstr ""
+
+#: settings.php:64
+#: studio.js:207
+msgid "Prompt library"
+msgstr ""
+
+#: settings.php:65
+msgid "The selected prompt is used for every new upload."
+msgstr ""
+
+#: settings.php:70
+msgid "Default"
+msgstr ""
+
+#: settings.php:71
+msgid "Delete"
+msgstr ""
+
+#: settings.php:73
+msgid "Prompt name"
+msgstr ""
+
+#: settings.php:74
+msgid "Prompt text"
+msgstr ""
+
+#: settings.php:78
+msgid "Add prompt"
+msgstr ""
+
+#: settings.php:83
+#: settings.php:86
+msgid "Settings saved."
+msgstr ""
+
+#: settings.php:83
+msgid "Model access verified."
+msgstr ""
+
+#: settings.php:83
+msgid "Request failed. Refresh the page."
+msgstr ""
+
+#: settings.php:89
+msgid "Save settings"
+msgstr ""
+
+#: settings.php:104
+msgid "AI access"
+msgstr ""
+
+#: settings.php:105
+msgid "Administrators can generate images. Allow additional roles below. Local cropping requires media editing permission."
+msgstr ""
+
+#: settings.php:112
+msgid "Remove metadata before sending to Google"
+msgstr ""
+
+#: settings.php:113
+msgid "AI editing sends a copy of the image and instructions to Gemini. Metadata removal uses GD and re-encodes the copy. Google may charge for requests."
+msgstr ""
+
+#: settings.php:114
+msgid "Gemini terms"
+msgstr ""
+
+#: settings.php:117
+msgid "Site request limits"
+msgstr ""
+
+#: settings.php:118
+msgid "Each AI generation attempt counts, including failed requests. Connection tests and crops are excluded. Set 0 for unlimited requests."
+msgstr ""
+
+#: settings.php:119
+msgid "Daily limit"
+msgstr ""
+
+#: settings.php:120
+msgid "Today"
+msgstr ""
+
+#: settings.php:121
+msgid "Monthly limit"
+msgstr ""
+
+#: settings.php:122
+msgid "This month"
+msgstr ""
+
+#: wp-nana.php:27
+msgid "Deactivate the old WP Nana (wp-ai-img) to complete the upgrade. Do not delete it before migration."
+msgstr ""
+
+#: wp-nana.php:107
+msgid "Studio"
+msgstr ""
+
+#: wp-nana.php:107
+msgid "Preserve product colors, labels and geometry. Use a light gray backdrop, soft studio lighting and a natural contact shadow."
+msgstr ""
+
+#: wp-nana.php:108
+msgid "Modern gallery"
+msgstr ""
+
+#: wp-nana.php:108
+msgid "Center the artwork at eye level on a beige gallery wall. Preserve the design and proportions. Use natural side light."
+msgstr ""
+
+#: wp-nana.php:109
+msgid "At home"
+msgstr ""
+
+#: wp-nana.php:109
+msgid "Show the product in a warm minimalist living room with oak, cream tones and window light. Keep it in sharp focus."
+msgstr ""
+
+#: wp-nana.php:175
+msgid "Settings"
+msgstr ""
+
+#: wp-nana.php:259
+msgid "Access denied."
+msgstr ""
+
+#: wp-nana.php:264
+msgid "Invalid key or model."
+msgstr ""
+
+#: wp-nana.php:273
+msgid "Invalid prompt."
+msgstr ""
+
+#: wp-nana.php:278
+msgid "Select a default prompt."
+msgstr ""
+
+#: wp-nana.php:285
+msgid "Enter a name and text for every prompt."
+msgstr ""
+
+#: studio.js:16
+msgid "Close"
+msgstr ""
+
+#: studio.js:22
+msgid "Request failed. Check session and upload limits."
+msgstr ""
+
+#: studio.js:27
+msgid "Create scene"
+msgstr ""
+
+#: studio.js:28
+msgid "Crop"
+msgstr ""
+
+#: studio.js:29
+msgid "Remove object"
+msgstr ""
+
+#: studio.js:30
+msgid "Remove background"
+msgstr ""
+
+#: studio.js:31
+msgid "Upscale"
+msgstr ""
+
+#: studio.js:63
+msgid "Discard unsaved results?"
+msgstr ""
+
+#: studio.js:75
+msgid "Remove the indicated object and reconstruct the texture and lighting."
+msgstr ""
+
+#: studio.js:76
+msgid "Isolate the product on a transparent PNG."
+msgstr ""
+
+#: studio.js:76
+msgid "Isolate the product on pure white."
+msgstr ""
+
+#: studio.js:77
+msgid "Enhance detail and sharpness. Preserve color, text and shape."
+msgstr ""
+
+#: studio.js:95
+msgid "Replace media and close this session? Other unsaved results will be discarded."
+msgstr ""
+
+#: studio.js:108
+msgid "Copy saved to Media Library."
+msgstr ""
+
+#: studio.js:161
+msgid "Aspect ratio"
+msgstr ""
+
+#: studio.js:161
+msgid "Target output"
+msgstr ""
+
+#: studio.js:171
+msgid "Free"
+msgstr ""
+
+#: studio.js:184
+#: studio.js:265
+msgid "Edit with AI"
+msgstr ""
+
+#: studio.js:186
+msgid "Image uploaded"
+msgstr ""
+
+#: studio.js:187
+msgid "Keep the upload as it is or edit it with Gemini."
+msgstr ""
+
+#: studio.js:188
+msgid "Keep original"
+msgstr ""
+
+#: studio.js:192
+msgid "Saved"
+msgstr ""
+
+#: studio.js:192
+msgid "Save as new image"
+msgstr ""
+
+#: studio.js:193
+msgid "Replace upload"
+msgstr ""
+
+#: studio.js:195
+msgid "TOOLS"
+msgstr ""
+
+#: studio.js:197
+msgid "Drag on the original to mark a region or describe the object."
+msgstr ""
+
+#: studio.js:199
+msgid "Drag to move or resize from a corner."
+msgstr ""
+
+#: studio.js:200
+msgid "Crop again"
+msgstr ""
+
+#: studio.js:202
+msgid "Apply crop"
+msgstr ""
+
+#: studio.js:203
+msgid "Cancel"
+msgstr ""
+
+#: studio.js:206
+msgid "Choose another model in settings for 2K and 4K."
+msgstr ""
+
+#: studio.js:208
+msgid "Editing instructions"
+msgstr ""
+
+#: studio.js:209
+msgid "Image metadata is removed before sending."
+msgstr ""
+
+#: studio.js:210
+msgid "Generation sends the original and instructions to Google Gemini. Charges may apply."
+msgstr ""
+
+#: studio.js:211
+msgid "Ask your administrator for access to AI editing."
+msgstr ""
+
+#: studio.js:212
+msgid "Gemini key required"
+msgstr ""
+
+#: studio.js:213
+msgid "Generating…"
+msgstr ""
+
+#: studio.js:213
+msgid "Generate image"
+msgstr ""
+
+#: studio.js:224
+msgid "Original"
+msgstr ""
+
+#: studio.js:225
+msgid "Processing…"
+msgstr ""
+
+#: studio.js:225
+msgid "This session"
+msgstr ""

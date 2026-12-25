@@ -1,0 +1,521 @@
+# Copyright (C) 2026 Yusuf Karagöz
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Language: tr_TR\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: Turkish\n"
+"Last-Translator: Yusuf Karagöz\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-25 12:00+0300\n"
+"POT-Creation-Date: 2026-12-25T17:22:17+03:00\n"
+"Project-Id-Version: WP Nana 1.3.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-nana\n"
+"X-Domain: wp-nana\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: wp-nana.php:3
+msgid "WP Nana"
+msgstr "WP Nana"
+
+#. Description of the plugin
+#: wp-nana.php:4
+msgid "Crop photos locally or use Google Gemini to edit product images, remove distractions and upscale photos in the Media Library."
+msgstr "Ortam kütüphanesinde görselleri yerel olarak kırpın veya Google Gemini ile ürün fotoğraflarını düzenleyin, nesneleri kaldırın ve çözünürlüğü artırın."
+
+#. Author of the plugin
+#: wp-nana.php:8
+msgid "Yusuf Karagöz"
+msgstr "Yusuf Karagöz"
+
+#. Author URI of the plugin
+#: wp-nana.php:9
+msgid "https://yusufkaragoz.tr/"
+msgstr "https://yusufkaragoz.tr/"
+
+#: access.php:16
+msgid "Cannot save the key securely. Enable Sodium or set WP_AI_IMG_API_KEY in wp-config.php."
+msgstr "Anahtar güvenle kaydedilemedi. Sodium eklentisini etkinleştirin veya wp-config.php içinde WP_AI_IMG_API_KEY tanımlayın."
+
+#: access.php:114
+msgid "Usage counter busy. Try again."
+msgstr "Kullanım sayacı meşgul. Tekrar deneyin."
+
+#: access.php:129
+msgid "Site request limit reached or usage could not be recorded."
+msgstr "Site istek sınırına ulaşıldı veya kullanım kaydedilemedi."
+
+#: access.php:145
+msgid "Metadata removal requires GD and an image up to 20 MP."
+msgstr "Üst verileri temizlemek için GD ve en fazla 20 MP boyutunda bir görsel gerekir."
+
+#: access.php:149
+msgid "Could not remove metadata. Nothing was sent."
+msgstr "Üst veriler temizlenemedi. Hiçbir veri gönderilmedi."
+
+#: access.php:161
+msgid "Metadata removal failed or the cleaned image exceeds 9 MB. Nothing was sent."
+msgstr "Üst veriler temizlenemedi veya temizlenen görsel 9 MB sınırını aştı. Hiçbir veri gönderilmedi."
+
+#: access.php:170
+msgid "When an authorized user requests AI editing, WP Nana sends the image, instructions and output preferences to Google Gemini. File metadata may be included if stripping is disabled. Cropping is local. The site stores saved images and aggregate request counts. Unsaved previews remain in the browser until closed."
+msgstr "Yetkili bir kullanıcı AI ile düzenleme istediğinde WP Nana görseli, talimatları ve çıktı tercihlerini Google Gemini’ye gönderir. Temizleme kapatılırsa dosyadaki üst veriler de gönderilebilir. Kırpma yerel olarak yapılır. Site, kaydedilen görselleri ve toplam istek sayılarını saklar. Kaydedilmeyen önizlemeler pencere kapatılana kadar tarayıcıda kalır."
+
+#: access.php:170
+#: settings.php:114
+msgid "Google Privacy Policy"
+msgstr "Google Gizlilik Politikası"
+
+#: gemini.php:21
+#: gemini.php:92
+msgid "Missing Gemini API key."
+msgstr "Gemini API anahtarı eksik."
+
+#: gemini.php:44
+msgid "Gemini quota reached. Try later."
+msgstr "Gemini kotası doldu. Daha sonra tekrar deneyin."
+
+#: gemini.php:47
+msgid "Check connectivity, API key and model access."
+msgstr "Gemini bağlantısını, anahtarı ve model erişimini kontrol edin."
+
+#: gemini.php:61
+msgid "AI access denied."
+msgstr "AI kullanma yetkiniz yok."
+
+#: gemini.php:66
+msgid "Check prompt and image size (9 MB maximum)."
+msgstr "Promptu ve görsel boyutunu kontrol edin (en fazla 9 MB)."
+
+#: gemini.php:70
+msgid "Reopen the crop tool."
+msgstr "Kırpma aracını yeniden açın."
+
+#: gemini.php:75
+msgid "Choose a supported size for this model."
+msgstr "Bu model için geçerli bir boyut seçin."
+
+#: gemini.php:88
+msgid "Wait one minute."
+msgstr "Bir dakika bekleyin."
+
+#: gemini.php:140
+msgid "No usable image returned. Try another prompt or a smaller output."
+msgstr "Gemini görsel döndürmedi. Promptu değiştirin veya daha küçük çıktı deneyin."
+
+#: media.php:60
+msgid "Check the crop area and source dimensions (20 MP maximum)."
+msgstr "Kırpma alanını ve kaynak boyutunu kontrol edin (en fazla 20 MP)."
+
+#: media.php:64
+msgid "WordPress could not crop this image."
+msgstr "WordPress bu görseli kırpamadı."
+
+#: media.php:80
+msgid "Could not create the crop preview."
+msgstr "Kırpma önizlemesi oluşturulamadı."
+
+#: media.php:107
+msgid "You cannot edit this image."
+msgstr "Bu görseli düzenleme izniniz yok."
+
+#: media.php:116
+#: media.php:140
+msgid "Session expired."
+msgstr "Oturum sona erdi."
+
+#: media.php:122
+msgid "Local JPEG, PNG or WebP required."
+msgstr "Yerel JPEG, PNG veya WebP gerekli."
+
+#: media.php:147
+msgid "Source image changed."
+msgstr "Kaynak görsel değişti."
+
+#: media.php:159
+msgid "Cannot verify generated image. Check upload limits."
+msgstr "Üretilen görsel doğrulanamadı. Yükleme sınırını kontrol edin."
+
+#: media.php:163
+msgid "Unsupported image format."
+msgstr "Görsel biçimi desteklenmiyor."
+
+#: media.php:176
+msgid "Upload failed."
+msgstr "Görsel yüklenemedi."
+
+#: media.php:195
+msgid "Could not create copy."
+msgstr "Kopya oluşturulamadı."
+
+#: media.php:217
+msgid "Replacement failed."
+msgstr "Görsel değiştirilemedi."
+
+#: media.php:244
+msgid "Image processing failed."
+msgstr "Görsel işlenemedi."
+
+#: settings.php:28
+msgid "Image studio"
+msgstr "Görsel stüdyosu"
+
+#: settings.php:34
+msgid "Gemini connection"
+msgstr "Gemini bağlantısı"
+
+#: settings.php:38
+msgid "The saved key cannot be decrypted. Enter it again or remove it."
+msgstr "Kayıtlı anahtarın şifresi çözülemiyor. Anahtarı yeniden girin veya kaldırın."
+
+#: settings.php:38
+#: settings.php:39
+msgid "Key source"
+msgstr "Anahtar kaynağı"
+
+#: settings.php:38
+#: settings.php:39
+msgid "Not connected"
+msgstr "Henüz bağlı değil"
+
+#: settings.php:42
+msgid "API key"
+msgstr "API anahtarı"
+
+#: settings.php:45
+msgid "Remove saved key"
+msgstr "Kayıtlı anahtarı sil"
+
+#: settings.php:47
+msgid "Falls back to the WordPress Google connector when no key is saved."
+msgstr "Kayıtlı anahtar yoksa WordPress Google bağlayıcısı kullanılır."
+
+#: settings.php:48
+msgid "Image model"
+msgstr "Görsel modeli"
+
+#: settings.php:55
+msgid "Test connection"
+msgstr "Bağlantıyı test et"
+
+#: settings.php:57
+msgid "Estimated USD per image"
+msgstr "Tahmini USD / görsel"
+
+#: settings.php:60
+msgid "Set to 0 to hide estimates. Token counts come from Gemini."
+msgstr "0 değeri tahmini gizler. Token sayısı Gemini yanıtından alınır."
+
+#: settings.php:61
+msgid "Gemini pricing ↗"
+msgstr "Gemini fiyatları ↗"
+
+#: settings.php:64
+#: studio.js:207
+msgid "Prompt library"
+msgstr "Prompt havuzu"
+
+#: settings.php:65
+msgid "The selected prompt is used for every new upload."
+msgstr "Her yeni yüklemede işaretli prompt seçilir."
+
+#: settings.php:70
+msgid "Default"
+msgstr "Varsayılan"
+
+#: settings.php:71
+msgid "Delete"
+msgstr "Sil"
+
+#: settings.php:73
+msgid "Prompt name"
+msgstr "Prompt adı"
+
+#: settings.php:74
+msgid "Prompt text"
+msgstr "Prompt metni"
+
+#: settings.php:78
+msgid "Add prompt"
+msgstr "Prompt ekle"
+
+#: settings.php:83
+#: settings.php:86
+msgid "Settings saved."
+msgstr "Ayarlar kaydedildi."
+
+#: settings.php:83
+msgid "Model access verified."
+msgstr "Model erişimi doğrulandı."
+
+#: settings.php:83
+msgid "Request failed. Refresh the page."
+msgstr "İşlem başarısız. Sayfayı yenileyin."
+
+#: settings.php:89
+msgid "Save settings"
+msgstr "Ayarları kaydet"
+
+#: settings.php:104
+msgid "AI access"
+msgstr "AI erişimi"
+
+#: settings.php:105
+msgid "Administrators can generate images. Allow additional roles below. Local cropping requires media editing permission."
+msgstr "Yöneticiler görsel üretebilir. Aşağıdan ek rollere izin verebilirsiniz. Yerel kırpma için ortam düzenleme yetkisi gerekir."
+
+#: settings.php:112
+msgid "Remove metadata before sending to Google"
+msgstr "Google’a göndermeden önce üst verileri temizle"
+
+#: settings.php:113
+msgid "AI editing sends a copy of the image and instructions to Gemini. Metadata removal uses GD and re-encodes the copy. Google may charge for requests."
+msgstr "AI düzenleme, görselin bir kopyasını ve talimatları Gemini’ye gönderir. Üst veri temizliği GD ile kopyayı yeniden kodlar. Google istekleri ücretlendirebilir."
+
+#: settings.php:114
+msgid "Gemini terms"
+msgstr "Gemini koşulları"
+
+#: settings.php:117
+msgid "Site request limits"
+msgstr "Site istek sınırları"
+
+#: settings.php:118
+msgid "Each AI generation attempt counts, including failed requests. Connection tests and crops are excluded. Set 0 for unlimited requests."
+msgstr "Başarısız olanlar dahil her AI üretim isteği sayılır. Bağlantı testleri ve kırpmalar hariçtir. Sınırsız istek için 0 girin."
+
+#: settings.php:119
+msgid "Daily limit"
+msgstr "Günlük sınır"
+
+#: settings.php:120
+msgid "Today"
+msgstr "Bugün"
+
+#: settings.php:121
+msgid "Monthly limit"
+msgstr "Aylık sınır"
+
+#: settings.php:122
+msgid "This month"
+msgstr "Bu ay"
+
+#: wp-nana.php:27
+msgid "Deactivate the old WP Nana (wp-ai-img) to complete the upgrade. Do not delete it before migration."
+msgstr "Güncellemeyi tamamlamak için eski WP Nana (wp-ai-img) eklentisini devre dışı bırakın. Aktarımdan önce silmeyin."
+
+#: wp-nana.php:107
+msgid "Studio"
+msgstr "Stüdyo çekimi"
+
+#: wp-nana.php:107
+msgid "Preserve product colors, labels and geometry. Use a light gray backdrop, soft studio lighting and a natural contact shadow."
+msgstr "Ürünün rengini, logosunu ve şeklini koru. Açık gri fonda yumuşak stüdyo ışığı ve doğal temas gölgesi kullan."
+
+#: wp-nana.php:108
+msgid "Modern gallery"
+msgstr "Modern galeri"
+
+#: wp-nana.php:108
+msgid "Center the artwork at eye level on a beige gallery wall. Preserve the design and proportions. Use natural side light."
+msgstr "Tabloyu açık bej bir galeri duvarında göz hizasında ortala. Deseni ve oranları koru. Doğal yan ışık kullan."
+
+#: wp-nana.php:109
+msgid "At home"
+msgstr "Ev ortamı"
+
+#: wp-nana.php:109
+msgid "Show the product in a warm minimalist living room with oak, cream tones and window light. Keep it in sharp focus."
+msgstr "Ürünü sade, sıcak bir salonda göster. Açık meşe, krem tonlar ve pencereden gelen gün ışığı kullan. Ürün net ve ön planda olsun."
+
+#: wp-nana.php:175
+msgid "Settings"
+msgstr "Ayarlar"
+
+#: wp-nana.php:259
+msgid "Access denied."
+msgstr "Yetki yok."
+
+#: wp-nana.php:264
+msgid "Invalid key or model."
+msgstr "Model veya anahtar geçersiz."
+
+#: wp-nana.php:273
+msgid "Invalid prompt."
+msgstr "Geçersiz prompt."
+
+#: wp-nana.php:278
+msgid "Select a default prompt."
+msgstr "Varsayılan prompt seçin."
+
+#: wp-nana.php:285
+msgid "Enter a name and text for every prompt."
+msgstr "Her prompt için ad ve metin girin."
+
+#: studio.js:16
+msgid "Close"
+msgstr "Kapat"
+
+#: studio.js:22
+msgid "Request failed. Check session and upload limits."
+msgstr "İşlem başarısız. Oturumu ve yükleme sınırını kontrol edin."
+
+#: studio.js:27
+msgid "Create scene"
+msgstr "Sahne oluştur"
+
+#: studio.js:28
+msgid "Crop"
+msgstr "Kırp"
+
+#: studio.js:29
+msgid "Remove object"
+msgstr "Nesne kaldır"
+
+#: studio.js:30
+msgid "Remove background"
+msgstr "Arka planı kaldır"
+
+#: studio.js:31
+msgid "Upscale"
+msgstr "Çözünürlüğü artır"
+
+#: studio.js:63
+msgid "Discard unsaved results?"
+msgstr "Kaydedilmeyen sonuçlar silinsin mi?"
+
+#: studio.js:75
+msgid "Remove the indicated object and reconstruct the texture and lighting."
+msgstr "İşaretlenen nesneyi kaldır. Dokuyu ve ışığı doğal biçimde tamamla."
+
+#: studio.js:76
+msgid "Isolate the product on a transparent PNG."
+msgstr "Arka planı kaldır ve ürünü şeffaf PNG olarak ver."
+
+#: studio.js:76
+msgid "Isolate the product on pure white."
+msgstr "Ürünü düz beyaz fonda göster."
+
+#: studio.js:77
+msgid "Enhance detail and sharpness. Preserve color, text and shape."
+msgstr "Detayları ve keskinliği artır. Renk, yazı ve biçimleri koru."
+
+#: studio.js:95
+msgid "Replace media and close this session? Other unsaved results will be discarded."
+msgstr "Medya kaydı değişecek ve oturum kapanacak. Kaydedilmeyen diğer sonuçlar silinecek. Devam edilsin mi?"
+
+#: studio.js:108
+msgid "Copy saved to Media Library."
+msgstr "Kopya ortam kütüphanesine kaydedildi."
+
+#: studio.js:161
+msgid "Aspect ratio"
+msgstr "En boy oranı"
+
+#: studio.js:161
+msgid "Target output"
+msgstr "Hedef çıktı"
+
+#: studio.js:171
+msgid "Free"
+msgstr "Serbest"
+
+#: studio.js:184
+#: studio.js:265
+msgid "Edit with AI"
+msgstr "AI ile Düzenle"
+
+#: studio.js:186
+msgid "Image uploaded"
+msgstr "Görsel yüklendi"
+
+#: studio.js:187
+msgid "Keep the upload as it is or edit it with Gemini."
+msgstr "Görseli olduğu gibi kullanabilir veya Gemini ile düzenleyebilirsiniz."
+
+#: studio.js:188
+msgid "Keep original"
+msgstr "Olduğu gibi kullan"
+
+#: studio.js:192
+msgid "Saved"
+msgstr "Kaydedildi"
+
+#: studio.js:192
+msgid "Save as new image"
+msgstr "Yeni görsel olarak kaydet"
+
+#: studio.js:193
+msgid "Replace upload"
+msgstr "Üzerine yaz"
+
+#: studio.js:195
+msgid "TOOLS"
+msgstr "ARAÇLAR"
+
+#: studio.js:197
+msgid "Drag on the original to mark a region or describe the object."
+msgstr "Orijinalin üzerinde sürükleyerek alan seçin veya nesneyi tarif edin."
+
+#: studio.js:199
+msgid "Drag to move or resize from a corner."
+msgstr "Çerçeveyi taşıyın veya köşelerinden boyutlandırın."
+
+#: studio.js:200
+msgid "Crop again"
+msgstr "Yeniden kırp"
+
+#: studio.js:202
+msgid "Apply crop"
+msgstr "Kırpmayı uygula"
+
+#: studio.js:203
+msgid "Cancel"
+msgstr "Vazgeç"
+
+#: studio.js:206
+msgid "Choose another model in settings for 2K and 4K."
+msgstr "2K ve 4K için ayarlardan farklı bir model seçin."
+
+#: studio.js:208
+msgid "Editing instructions"
+msgstr "Düzenleme talimatı"
+
+#: studio.js:209
+msgid "Image metadata is removed before sending."
+msgstr "Gönderimden önce görselin üst verileri temizlenir."
+
+#: studio.js:210
+msgid "Generation sends the original and instructions to Google Gemini. Charges may apply."
+msgstr "Üretirken orijinal görsel ve talimat Google Gemini’ye gönderilir. Ücret uygulanabilir."
+
+#: studio.js:211
+msgid "Ask your administrator for access to AI editing."
+msgstr "AI düzenleme için yöneticinizden izin isteyin."
+
+#: studio.js:212
+msgid "Gemini key required"
+msgstr "Gemini anahtarı gerekli"
+
+#: studio.js:213
+msgid "Generating…"
+msgstr "Üretiliyor…"
+
+#: studio.js:213
+msgid "Generate image"
+msgstr "Görsel üret"
+
+#: studio.js:224
+msgid "Original"
+msgstr "Orijinal"
+
+#: studio.js:225
+msgid "Processing…"
+msgstr "İşleniyor…"
+
+#: studio.js:225
+msgid "This session"
+msgstr "Bu oturum"
